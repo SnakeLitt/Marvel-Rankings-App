@@ -24,7 +24,7 @@ Leaves `Final Ranks!A2`, `Top 5`, `RT Scores`, `Films`, `syncColors()`, and `RTS
 4. **Enable GitHub Pages**
    - Go to **Repo Settings → Pages**.
    - Under **Build and deployment**, set **Source** to `Deploy from a branch`, **Branch** to `main`, and folder to `/ (root)`. Click **Save**.
-   - Your live PWA URL will appear in ~1 minute (`https://<username>.github.io/<repo>/`).
+   - Your live PWA URL will appear in ~1 minute (`https://snakelitt.github.io/Marvel-Rankings-App`).
 
 5. **Install on your phones**
    - **Android:** Open the GitHub Pages URL in **Chrome → ⋮ menu → Install app** (or *Add to home screen*).
