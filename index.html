@@ -1309,6 +1309,12 @@
         }
       }
 
+      function findFilmByKey(key) {
+        if (!state.data || !key) return null;
+        const pool = (state.data.allTitles && state.data.allTitles.length > 0) ? state.data.allTitles : state.data.rankings;
+        return pool.find(function (f) { return f.key === key; }) || null;
+      }
+
       function renderAllViews() {
         renderFinalRanks();
         renderTop5View();
@@ -1338,7 +1344,7 @@
           el.subtitle.textContent = json.rankings.length + ' ranked titles';
           renderAllViews();
           if (preserveModal && state.activeFilmKey) {
-            const updated = json.rankings.find(function (f) { return f.key === state.activeFilmKey; });
+            const updated = findFilmByKey(state.activeFilmKey);
             if (updated) openModal(updated);
           }
         } catch (err) {
@@ -1464,8 +1470,9 @@
 
         const rated = [];
         const unrated = [];
+        const sourceList = (state.data.allTitles && state.data.allTitles.length > 0) ? state.data.allTitles : state.data.rankings;
 
-        state.data.rankings.forEach(function (f) {
+        sourceList.forEach(function (f) {
           const val = f.scores ? f.scores[activeRater] : null;
           if (val !== null && val !== undefined && !isNaN(Number(val))) {
             rated.push({ film: f, personal: Number(val) });
@@ -1507,7 +1514,7 @@
                 '<div class="card-title">' + esc(f.title) + '</div>' +
                 '<div class="card-meta">' +
                   '<span class="cat-tag ' + catClass(f.category) + '">' + esc(f.category) + '</span>' +
-                  '<span class="rt-inline">Group ' + fmt(f.score) + ' (#' + f.rank + ')</span>' +
+                  '<span class="rt-inline">Group ' + fmt(f.score) + (f.rank ? ' (#' + f.rank + ')' : '') + '</span>' +
                 '</div>' +
               '</div>' +
               '<div class="score-col">' +
@@ -1606,7 +1613,7 @@
 
       async function submitScore(isClear) {
         if (!state.data || !state.activeFilmKey) return;
-        const film = state.data.rankings.find(function (f) { return f.key === state.activeFilmKey; });
+        const film = findFilmByKey(state.activeFilmKey);
         if (!film) return;
 
         const editorName = el.editorName.value;
@@ -1693,7 +1700,7 @@
       function handleCardClick(e) {
         const card = e.target.closest('[data-key]');
         if (!card || !state.data) return;
-        const film = state.data.rankings.find(function (f) { return f.key === card.getAttribute('data-key'); });
+        const film = findFilmByKey(card.getAttribute('data-key'));
         if (film) openModal(film);
       }
       el.ranksDeck.addEventListener('click', handleCardClick);
@@ -1702,11 +1709,11 @@
       el.unratedContainer.addEventListener('click', handleCardClick);
 
       el.editorName.addEventListener('change', function () {
-        const film = state.data && state.data.rankings.find(function (f) { return f.key === state.activeFilmKey; });
+        const film = findFilmByKey(state.activeFilmKey);
         syncAdminTargetVisibility(film);
       });
       el.targetRater.addEventListener('change', function () {
-        const film = state.data && state.data.rankings.find(function (f) { return f.key === state.activeFilmKey; });
+        const film = findFilmByKey(state.activeFilmKey);
         syncAdminTargetVisibility(film);
       });
 
