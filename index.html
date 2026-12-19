@@ -286,6 +286,28 @@
     .search-input::placeholder { color: var(--text-muted); }
     .search-input:focus { border-color: var(--accent); }
 
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(152, 181, 165, 0.18);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .search-clear.show { display: flex; }
+    .search-wrap .search-input { padding-right: 40px; }
+
     .search-icon {
       position: absolute;
       left: 14px;
@@ -1009,6 +1031,14 @@
         <span class="section-meta" id="raterCountMeta">Sorted high → low</span>
       </div>
       <div class="rater-pills" id="raterPills"></div>
+      <div class="search-wrap" style="margin-bottom:12px;">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <input class="search-input" id="raterSearchInput" type="search" placeholder="Search rated &amp; unrated titles..." autocomplete="off">
+        <button type="button" class="search-clear" id="raterSearchClear" aria-label="Clear search">&times;</button>
+      </div>
       <div class="rater-stats" id="raterStats"></div>
       <div class="deck" id="raterDeck">
         <div class="state-box">
@@ -1152,6 +1182,7 @@
         selectedRater: null,
         filter: 'All',
         query: '',
+        raterQuery: '',
         activeFilmKey: null,
         profile: loadProfile(),
         toastTimer: null
@@ -1175,6 +1206,8 @@
         ranksDeck: document.getElementById('ranksDeck'),
         top5List: document.getElementById('top5List'),
         raterPills: document.getElementById('raterPills'),
+        raterSearchInput: document.getElementById('raterSearchInput'),
+        raterSearchClear: document.getElementById('raterSearchClear'),
         raterStats: document.getElementById('raterStats'),
         raterCountMeta: document.getElementById('raterCountMeta'),
         raterDeck: document.getElementById('raterDeck'),
@@ -1468,18 +1501,26 @@
           return '<button type="button" class="rater-pill' + (r === activeRater ? ' active' : '') + '" data-rater="' + esc(r) + '">' + esc(r) + '</button>';
         }).join('');
 
-        const rated = [];
-        const unrated = [];
+        const ratedAll = [];
+        const unratedAll = [];
         const sourceList = (state.data.allTitles && state.data.allTitles.length > 0) ? state.data.allTitles : state.data.rankings;
+        const rq = state.raterQuery.trim().toLowerCase();
 
         sourceList.forEach(function (f) {
           const val = f.scores ? f.scores[activeRater] : null;
           if (val !== null && val !== undefined && !isNaN(Number(val))) {
-            rated.push({ film: f, personal: Number(val) });
+            ratedAll.push({ film: f, personal: Number(val) });
           } else {
-            unrated.push(f);
+            unratedAll.push(f);
           }
         });
+
+        const rated = rq
+          ? ratedAll.filter(function (x) { return x.film.title.toLowerCase().indexOf(rq) !== -1; })
+          : ratedAll;
+        const unrated = rq
+          ? unratedAll.filter(function (f) { return f.title.toLowerCase().indexOf(rq) !== -1; })
+          : unratedAll;
 
         rated.sort(function (a, b) {
           if (b.personal !== a.personal) return b.personal - a.personal;
@@ -1489,18 +1530,22 @@
           return a.film.title.localeCompare(b.film.title);
         });
 
-        const avg = rated.length > 0
-          ? rated.reduce(function (sum, x) { return sum + x.personal; }, 0) / rated.length
+        const avg = ratedAll.length > 0
+          ? ratedAll.reduce(function (sum, x) { return sum + x.personal; }, 0) / ratedAll.length
           : null;
 
-        el.raterCountMeta.textContent = rated.length + ' rated · ' + unrated.length + ' unrated';
+        el.raterCountMeta.textContent = rq
+          ? (rated.length + unrated.length) + ' match' + ((rated.length + unrated.length) === 1 ? '' : 'es')
+          : ratedAll.length + ' rated · ' + unratedAll.length + ' unrated';
         el.raterStats.innerHTML =
-          '<div class="stat-tile"><b>' + rated.length + '</b><span>Rated</span></div>' +
+          '<div class="stat-tile"><b>' + ratedAll.length + '</b><span>Rated</span></div>' +
           '<div class="stat-tile"><b>' + fmt(avg) + '</b><span>Avg Score</span></div>' +
-          '<div class="stat-tile"><b>' + unrated.length + '</b><span>Unrated</span></div>';
+          '<div class="stat-tile"><b>' + unratedAll.length + '</b><span>Unrated</span></div>';
 
         if (rated.length === 0) {
-          el.raterDeck.innerHTML = '<div class="state-box">' + esc(activeRater) + ' hasn\'t rated any titles yet. Tap a title in Unrated below to add a score.</div>';
+          el.raterDeck.innerHTML = rq
+            ? '<div class="state-box">No rated titles matching "' + esc(state.raterQuery.trim()) + '".' + (unrated.length > 0 ? ' See matching unrated items below.' : '') + '</div>'
+            : '<div class="state-box">' + esc(activeRater) + ' hasn\'t rated any titles yet. Tap a title in Unrated below to add a score.</div>';
         } else {
           el.raterDeck.innerHTML = rated.map(function (entry, idx) {
             const f = entry.film;
@@ -1527,8 +1572,8 @@
 
         if (unrated.length > 0) {
           el.unratedContainer.innerHTML =
-            '<details class="unrated-fold">' +
-              '<summary><span>Unrated by ' + esc(activeRater) + ' (' + unrated.length + ')</span><span>Show ▾</span></summary>' +
+            '<details class="unrated-fold"' + (rq ? ' open' : '') + '>' +
+              '<summary><span>Unrated by ' + esc(activeRater) + ' (' + unrated.length + ')</span><span>' + (rq ? 'Hide ▴' : 'Show ▾') + '</span></summary>' +
               '<div class="unrated-body">' +
                 unrated.map(function (f) {
                   const poster = f.posterUrl
@@ -1688,6 +1733,20 @@
           p.classList.toggle('active', p === btn);
         });
         renderFinalRanks();
+      });
+
+      el.raterSearchInput.addEventListener('input', function (e) {
+        state.raterQuery = e.target.value;
+        el.raterSearchClear.classList.toggle('show', state.raterQuery.length > 0);
+        renderRatersView();
+      });
+
+      el.raterSearchClear.addEventListener('click', function () {
+        state.raterQuery = '';
+        el.raterSearchInput.value = '';
+        el.raterSearchClear.classList.remove('show');
+        el.raterSearchInput.focus();
+        renderRatersView();
       });
 
       el.raterPills.addEventListener('click', function (e) {
