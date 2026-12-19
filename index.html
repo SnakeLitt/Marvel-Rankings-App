@@ -1,1251 +1,3540 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#070D0A">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Marvel Ranks">
-  <title>Marvel Film Rankings</title>
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-  <link rel="apple-touch-icon" href="icon-192.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
+&lt;!DOCTYPE html&gt;
+
+&lt;html lang=&quot;en&quot;&gt;
+
+&lt;head&gt;
+
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover&quot;&gt;
+
+  &lt;meta name=&quot;theme-color&quot; content=&quot;#070D0A&quot;&gt;
+
+  &lt;meta name=&quot;apple-mobile-web-app-capable&quot; content=&quot;yes&quot;&gt;
+
+  &lt;meta name=&quot;apple-mobile-web-app-status-bar-style&quot; content=&quot;black-translucent&quot;&gt;
+
+  &lt;meta name=&quot;apple-mobile-web-app-title&quot; content=&quot;Marvel Ranks&quot;&gt;
+
+  &lt;title&gt;Marvel Film Rankings&lt;/title&gt;
+
+  &lt;link rel=&quot;manifest&quot; href=&quot;manifest.json&quot;&gt;
+
+  &lt;link rel=&quot;icon&quot; type=&quot;image/png&quot; sizes=&quot;192x192&quot; href=&quot;icon-192.png&quot;&gt;
+
+  &lt;link rel=&quot;apple-touch-icon&quot; href=&quot;icon-192.png&quot;&gt;
+
+  &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+
+  &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
+
+  &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+
+  &lt;style&gt;
+
     :root {
+
       /* Doomsday dark emerald palette */
+
       --primary: #1B8A4B;
+
       --accent: #2ECC71;
+
       --forest: #0A2417;
+
       --obsidian: #070D0A;
+
       --card: #0E1B14;
+
       --card-elevated: #12261C;
+
       --border: rgba(46, 204, 113, 0.18);
+
       --border-strong: rgba(46, 204, 113, 0.44);
+
       --text: #ECF5F0;
+
       --text-muted: #98B5A5;
+
       --danger: #FF6B6B;
+
       --warning: #F5C542;
+
       --radius-lg: 18px;
+
       --radius-md: 14px;
+
       --radius-sm: 10px;
+
       --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+      --nav-height: 64px;
+
     }
+
+
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
+
+
     html, body {
+
       margin: 0;
+
       padding: 0;
+
       background:
+
         radial-gradient(circle at top right, rgba(27, 138, 75, 0.24), transparent 44%),
+
         radial-gradient(circle at top left, rgba(10, 36, 23, 0.78), transparent 52%),
+
         var(--obsidian);
+
       background-attachment: fixed;
+
       color: var(--text);
+
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
       -webkit-font-smoothing: antialiased;
+
       min-height: 100dvh;
+
     }
+
+
 
     .app {
-      max-width: 720px;
+
+      max-width: 760px;
+
       margin: 0 auto;
-      padding: 16px 16px calc(36px + var(--safe-bottom));
+
+      padding: 16px 16px calc(var(--nav-height) + 28px + var(--safe-bottom));
+
     }
+
+
+
+    @media (min-width: 700px) {
+
+      .app {
+
+        padding-bottom: 40px;
+
+      }
+
+    }
+
+
 
     /* Setup Banner */
+
     .setup-banner {
+
       display: none;
+
       margin-bottom: 14px;
+
       background: rgba(245, 197, 66, 0.12);
+
       border: 1px solid rgba(245, 197, 66, 0.45);
+
       border-radius: var(--radius-md);
+
       padding: 12px 14px;
+
       font-size: 13px;
+
       line-height: 1.45;
+
       color: #FCE9A6;
+
     }
+
     .setup-banner.show { display: block; }
+
     .setup-banner code {
+
       background: rgba(0, 0, 0, 0.35);
+
       padding: 1px 5px;
+
       border-radius: 5px;
+
       font-size: 12px;
+
       color: #fff;
+
     }
+
+
 
     /* Header */
+
     .header {
+
       display: flex;
+
       align-items: center;
+
       justify-content: space-between;
+
       gap: 12px;
-      padding: 4px 0 16px;
+
+      padding: 4px 0 14px;
+
     }
+
+
 
     .brand {
+
       display: flex;
+
       align-items: center;
+
       gap: 10px;
+
       min-width: 0;
+
     }
+
+
 
     .brand-icon {
+
       width: 40px;
+
       height: 40px;
+
       border-radius: 11px;
+
       object-fit: cover;
+
       border: 1px solid var(--border-strong);
+
       flex-shrink: 0;
+
       box-shadow: 0 6px 20px rgba(46, 204, 113, 0.2);
+
     }
+
+
 
     .brand-title {
+
       font-size: 19px;
+
       font-weight: 800;
+
       letter-spacing: -0.02em;
+
       line-height: 1.15;
+
       white-space: nowrap;
+
       overflow: hidden;
+
       text-overflow: ellipsis;
+
     }
+
+
 
     .brand-sub {
+
       font-size: 12px;
+
       color: var(--text-muted);
+
       margin-top: 2px;
+
     }
+
+
 
     .user-badge {
+
       display: inline-flex;
+
       align-items: center;
+
       gap: 6px;
+
       padding: 6px 11px;
+
       border-radius: 999px;
+
       background: var(--forest);
+
       border: 1px solid var(--border);
+
       font-size: 12px;
+
       font-weight: 600;
+
       color: var(--text);
+
       white-space: nowrap;
+
       cursor: pointer;
+
       flex-shrink: 0;
+
     }
+
+
 
     .user-dot {
+
       width: 7px;
+
       height: 7px;
+
       border-radius: 50%;
+
       background: var(--accent);
+
     }
+
     .user-dot.idle { background: var(--text-muted); }
 
-    /* Section Head */
-    .section-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      margin: 10px 0 10px;
+
+
+    /* Desktop Top Tab Bar */
+
+    .desktop-nav {
+
+      display: none;
+
+      gap: 8px;
+
+      padding: 5px;
+
+      background: var(--card);
+
+      border: 1px solid var(--border);
+
+      border-radius: 999px;
+
+      margin-bottom: 16px;
+
+      width: fit-content;
+
     }
+
+
+
+    @media (min-width: 700px) {
+
+      .desktop-nav { display: inline-flex; }
+
+    }
+
+
+
+    .dtab {
+
+      border: 0;
+
+      background: transparent;
+
+      color: var(--text-muted);
+
+      font-size: 13px;
+
+      font-weight: 700;
+
+      padding: 8px 18px;
+
+      border-radius: 999px;
+
+      cursor: pointer;
+
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 7px;
+
+      transition: background 0.15s ease, color 0.15s ease;
+
+    }
+
+    .dtab.active {
+
+      background: var(--primary);
+
+      color: #fff;
+
+    }
+
+
+
+    /* Mobile Bottom Navigation Bar */
+
+    .bottom-nav {
+
+      position: fixed;
+
+      left: 0;
+
+      right: 0;
+
+      bottom: 0;
+
+      z-index: 60;
+
+      display: grid;
+
+      grid-template-columns: repeat(3, 1fr);
+
+      height: calc(var(--nav-height) + var(--safe-bottom));
+
+      padding-bottom: var(--safe-bottom);
+
+      background: rgba(7, 13, 10, 0.94);
+
+      backdrop-filter: blur(12px);
+
+      border-top: 1px solid var(--border);
+
+    }
+
+
+
+    @media (min-width: 700px) {
+
+      .bottom-nav { display: none; }
+
+    }
+
+
+
+    .bnav-btn {
+
+      border: 0;
+
+      background: transparent;
+
+      color: var(--text-muted);
+
+      display: flex;
+
+      flex-direction: column;
+
+      align-items: center;
+
+      justify-content: center;
+
+      gap: 4px;
+
+      font-size: 11px;
+
+      font-weight: 700;
+
+      cursor: pointer;
+
+      position: relative;
+
+      transition: color 0.15s ease;
+
+    }
+
+    .bnav-btn.active {
+
+      color: var(--accent);
+
+    }
+
+    .bnav-btn.active::before {
+
+      content: "";
+
+      position: absolute;
+
+      top: 0;
+
+      width: 36px;
+
+      height: 3px;
+
+      border-radius: 0 0 999px 999px;
+
+      background: var(--accent);
+
+    }
+
+
+
+    /* Views */
+
+    .view { display: none; }
+
+    .view.active { display: block; }
+
+
+
+    /* Section Head */
+
+    .section-head {
+
+      display: flex;
+
+      align-items: baseline;
+
+      justify-content: space-between;
+
+      margin: 8px 0 10px;
+
+    }
+
+
 
     .section-head h2 {
+
       margin: 0;
+
       font-size: 13px;
+
       font-weight: 800;
+
       text-transform: uppercase;
+
       letter-spacing: 0.08em;
+
       color: var(--accent);
+
     }
+
+
 
     .section-meta {
+
       font-size: 12px;
+
       color: var(--text-muted);
+
       font-variant-numeric: tabular-nums;
+
     }
 
-    /* Top 5 Horizontal Showcase */
-    .top5-strip {
-      display: flex;
-      gap: 12px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
-      padding: 2px 16px 10px;
-      margin: 0 -16px 14px;
-    }
-    .top5-strip::-webkit-scrollbar { display: none; }
 
-    .top5-card {
-      flex: 0 0 130px;
-      scroll-snap-align: start;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 8px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      text-align: left;
-      color: inherit;
-      transition: transform 0.14s ease, border-color 0.14s ease;
-    }
-    .top5-card:active { transform: scale(0.97); }
-    .top5-card:hover { border-color: var(--border-strong); }
-
-    .top5-poster-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 2 / 3;
-      background: #040906;
-      border-radius: 10px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .top5-poster-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-
-    .top5-rank-pill {
-      position: absolute;
-      top: 6px;
-      left: 6px;
-      background: rgba(7, 13, 10, 0.88);
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .top5-title {
-      font-size: 12px;
-      font-weight: 600;
-      line-height: 1.25;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      min-height: 30px;
-    }
-
-    .top5-score {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--accent);
-      font-variant-numeric: tabular-nums;
-    }
 
     /* Controls */
+
     .controls {
+
       position: sticky;
+
       top: 0;
+
       z-index: 20;
-      padding: 8px 0 12px;
+
+      padding: 6px 0 12px;
+
       background: linear-gradient(180deg, rgba(7, 13, 10, 0.96) 76%, rgba(7, 13, 10, 0));
+
       backdrop-filter: blur(8px);
+
     }
+
+
 
     .search-wrap { position: relative; margin-bottom: 10px; }
 
+
+
     .search-input {
+
       width: 100%;
+
       background: var(--forest);
+
       border: 1px solid var(--border);
+
       border-radius: 999px;
+
       padding: 11px 16px 11px 38px;
+
       font-size: 15px;
+
       color: var(--text);
+
       outline: none;
+
     }
+
     .search-input::placeholder { color: var(--text-muted); }
+
     .search-input:focus { border-color: var(--accent); }
 
+
+
     .search-icon {
+
       position: absolute;
+
       left: 14px;
+
       top: 50%;
+
       transform: translateY(-50%);
+
       color: var(--text-muted);
+
       pointer-events: none;
+
     }
+
+
 
     .filter-row {
+
       display: flex;
+
       gap: 8px;
+
       overflow-x: auto;
+
       scrollbar-width: none;
+
     }
+
     .filter-row::-webkit-scrollbar { display: none; }
 
+
+
     .pill {
+
       border: 1px solid var(--border);
+
       background: var(--card);
+
       color: var(--text-muted);
+
       font-size: 13px;
+
       font-weight: 600;
+
       padding: 7px 14px;
+
       border-radius: 999px;
+
       cursor: pointer;
+
       white-space: nowrap;
-    }
-    .pill.active {
-      background: var(--primary);
-      border-color: var(--accent);
-      color: #fff;
+
     }
 
-    /* Final Ranks Deck */
+    .pill.active {
+
+      background: var(--primary);
+
+      border-color: var(--accent);
+
+      color: #fff;
+
+    }
+
+
+
+    /* Final Ranks & Rater Deck Cards */
+
     .deck { display: flex; flex-direction: column; gap: 10px; }
 
+
+
     .rank-card {
+
       width: 100%;
+
       background: var(--card);
+
       border: 1px solid var(--border);
+
       border-radius: var(--radius-md);
+
       padding: 10px;
+
       display: grid;
+
       grid-template-columns: 28px 54px minmax(0, 1fr) auto;
+
       gap: 12px;
+
       align-items: center;
+
       text-align: left;
+
       color: inherit;
+
       cursor: pointer;
+
       transition: border-color 0.14s ease, background 0.14s ease, transform 0.12s ease;
+
     }
+
     .rank-card:hover { border-color: var(--border-strong); background: var(--card-elevated); }
+
     .rank-card:active { transform: scale(0.99); }
 
+
+
     .rank-num {
+
       font-size: 14px;
+
       font-weight: 800;
+
       color: var(--text-muted);
+
       text-align: center;
+
       font-variant-numeric: tabular-nums;
+
     }
+
     .rank-num.top3 { color: var(--accent); }
 
+
+
     .thumb-wrap {
+
       width: 54px;
+
       height: 81px;
+
       border-radius: 8px;
+
       background: #040906;
+
       overflow: hidden;
+
       display: flex;
+
       align-items: center;
+
       justify-content: center;
+
       flex-shrink: 0;
-    }
-    .thumb-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
+
     }
 
-    .poster-fallback {
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-align: center;
-      padding: 4px;
-      line-height: 1.2;
+    .thumb-wrap img {
+
+      width: 100%;
+
+      height: 100%;
+
+      object-fit: contain;
+
+      display: block;
+
     }
+
+
+
+    .poster-fallback {
+
+      font-size: 10px;
+
+      font-weight: 700;
+
+      color: var(--text-muted);
+
+      text-align: center;
+
+      padding: 4px;
+
+      line-height: 1.2;
+
+    }
+
+
 
     .card-body { min-width: 0; display: flex; flex-direction: column; gap: 5px; }
 
+
+
     .card-title {
+
       font-size: 15px;
+
       font-weight: 700;
+
       line-height: 1.25;
+
       display: -webkit-box;
+
       -webkit-line-clamp: 2;
+
       -webkit-box-orient: vertical;
+
       overflow: hidden;
+
     }
+
+
 
     .card-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
+
+
     .cat-tag {
+
       font-size: 10px;
+
       font-weight: 700;
+
       text-transform: uppercase;
+
       letter-spacing: 0.06em;
+
       padding: 2px 7px;
+
       border-radius: 999px;
+
       background: rgba(46, 204, 113, 0.14);
+
       color: var(--accent);
+
     }
+
     .cat-tag.tv { background: rgba(152, 181, 165, 0.16); color: #D2E1D8; }
+
     .cat-tag.special { background: rgba(245, 197, 66, 0.18); color: var(--warning); }
 
+
+
     .rt-inline {
+
       font-size: 11px;
+
       color: var(--text-muted);
+
       font-variant-numeric: tabular-nums;
+
       white-space: nowrap;
+
     }
 
-    .score-col { display: flex; flex-direction: column; align-items: flex-end; min-width: 50px; }
+
+
+    .score-col { display: flex; flex-direction: column; align-items: flex-end; min-width: 54px; }
+
     .score-main {
+
       font-size: 18px;
+
       font-weight: 800;
+
       color: var(--accent);
+
       font-variant-numeric: tabular-nums;
+
       line-height: 1.1;
+
     }
+
     .score-label {
+
       font-size: 10px;
+
       color: var(--text-muted);
+
       text-transform: uppercase;
+
       letter-spacing: 0.06em;
+
       margin-top: 2px;
+
     }
+
+
+
+    /* Dedicated Top 5 Showcase Cards */
+
+    .top5-list {
+
+      display: flex;
+
+      flex-direction: column;
+
+      gap: 14px;
+
+    }
+
+
+
+    .top5-hero-card {
+
+      width: 100%;
+
+      background: var(--card);
+
+      border: 1px solid var(--border);
+
+      border-radius: var(--radius-lg);
+
+      padding: 14px;
+
+      display: grid;
+
+      grid-template-columns: 104px minmax(0, 1fr);
+
+      gap: 14px;
+
+      text-align: left;
+
+      color: inherit;
+
+      cursor: pointer;
+
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+
+    }
+
+    .top5-hero-card:hover {
+
+      border-color: var(--border-strong);
+
+      background: var(--card-elevated);
+
+    }
+
+    .top5-hero-card:active { transform: scale(0.99); }
+
+    .top5-hero-card.rank-1 {
+
+      border-color: rgba(46, 204, 113, 0.55);
+
+      background: linear-gradient(145deg, #10281C 0%, var(--card) 70%);
+
+    }
+
+
+
+    .top5-poster-box {
+
+      position: relative;
+
+      width: 104px;
+
+      aspect-ratio: 2 / 3;
+
+      background: #040906;
+
+      border-radius: 11px;
+
+      overflow: hidden;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      flex-shrink: 0;
+
+    }
+
+    .top5-poster-box img {
+
+      width: 100%;
+
+      height: 100%;
+
+      object-fit: contain;
+
+      display: block;
+
+    }
+
+
+
+    .top5-rank-badge {
+
+      position: absolute;
+
+      top: 6px;
+
+      left: 6px;
+
+      background: rgba(7, 13, 10, 0.9);
+
+      border: 1px solid var(--accent);
+
+      color: var(--accent);
+
+      font-size: 11px;
+
+      font-weight: 800;
+
+      padding: 2px 8px;
+
+      border-radius: 999px;
+
+      font-variant-numeric: tabular-nums;
+
+    }
+
+    .top5-hero-card.rank-1 .top5-rank-badge {
+
+      background: var(--accent);
+
+      color: #04110A;
+
+    }
+
+
+
+    .top5-info {
+
+      min-width: 0;
+
+      display: flex;
+
+      flex-direction: column;
+
+      justify-content: space-between;
+
+      gap: 8px;
+
+    }
+
+
+
+    .top5-head-row {
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: flex-start;
+
+      gap: 8px;
+
+    }
+
+
+
+    .top5-card-title {
+
+      font-size: 17px;
+
+      font-weight: 800;
+
+      line-height: 1.2;
+
+      letter-spacing: -0.015em;
+
+      margin: 4px 0 0;
+
+    }
+
+
+
+    .top5-big-score {
+
+      font-size: 22px;
+
+      font-weight: 800;
+
+      color: var(--accent);
+
+      font-variant-numeric: tabular-nums;
+
+      line-height: 1;
+
+      flex-shrink: 0;
+
+    }
+
+
+
+    .top5-rt-row {
+
+      display: flex;
+
+      gap: 10px;
+
+      flex-wrap: wrap;
+
+      font-size: 12px;
+
+      color: var(--text-muted);
+
+      font-variant-numeric: tabular-nums;
+
+    }
+
+    .top5-rt-row b { color: var(--text); font-weight: 700; }
+
+
+
+    .top5-raters-grid {
+
+      display: grid;
+
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+
+      gap: 6px;
+
+      padding-top: 8px;
+
+      border-top: 1px solid rgba(46, 204, 113, 0.14);
+
+    }
+
+
+
+    @media (max-width: 420px) {
+
+      .top5-hero-card {
+
+        grid-template-columns: 88px minmax(0, 1fr);
+
+        gap: 12px;
+
+      }
+
+      .top5-poster-box { width: 88px; }
+
+      .top5-raters-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    }
+
+
+
+    .mini-rater {
+
+      background: var(--obsidian);
+
+      border: 1px solid rgba(46, 204, 113, 0.12);
+
+      border-radius: 8px;
+
+      padding: 5px 6px;
+
+      text-align: center;
+
+    }
+
+    .mini-rater-name {
+
+      font-size: 10px;
+
+      color: var(--text-muted);
+
+      font-weight: 600;
+
+      white-space: nowrap;
+
+      overflow: hidden;
+
+      text-overflow: ellipsis;
+
+    }
+
+    .mini-rater-val {
+
+      font-size: 13px;
+
+      font-weight: 800;
+
+      color: var(--text);
+
+      font-variant-numeric: tabular-nums;
+
+      margin-top: 1px;
+
+    }
+
+    .mini-rater-val.blank { color: var(--text-muted); font-weight: 500; }
+
+
+
+    /* Raters Sub-pills & Collapsible Unrated */
+
+    .rater-pills {
+
+      display: grid;
+
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+
+      gap: 8px;
+
+      margin-bottom: 12px;
+
+    }
+
+    .rater-pill {
+
+      border: 1px solid var(--border);
+
+      background: var(--card);
+
+      color: var(--text-muted);
+
+      font-size: 13px;
+
+      font-weight: 700;
+
+      padding: 9px 6px;
+
+      border-radius: 12px;
+
+      cursor: pointer;
+
+      text-align: center;
+
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+
+    }
+
+    .rater-pill.active {
+
+      background: var(--primary);
+
+      border-color: var(--accent);
+
+      color: #fff;
+
+    }
+
+
+
+    .rater-stats {
+
+      display: grid;
+
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+
+      gap: 8px;
+
+      margin-bottom: 14px;
+
+    }
+
+    .stat-tile {
+
+      background: var(--card);
+
+      border: 1px solid var(--border);
+
+      border-radius: 12px;
+
+      padding: 10px 8px;
+
+      text-align: center;
+
+    }
+
+    .stat-tile b {
+
+      display: block;
+
+      font-size: 18px;
+
+      font-weight: 800;
+
+      color: var(--accent);
+
+      font-variant-numeric: tabular-nums;
+
+    }
+
+    .stat-tile span {
+
+      font-size: 10px;
+
+      color: var(--text-muted);
+
+      text-transform: uppercase;
+
+      letter-spacing: 0.06em;
+
+    }
+
+
+
+    details.unrated-fold {
+
+      margin-top: 16px;
+
+      background: var(--card);
+
+      border: 1px solid var(--border);
+
+      border-radius: var(--radius-md);
+
+      overflow: hidden;
+
+    }
+
+    details.unrated-fold > summary {
+
+      list-style: none;
+
+      cursor: pointer;
+
+      padding: 12px 14px;
+
+      font-size: 13px;
+
+      font-weight: 700;
+
+      color: var(--text-muted);
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+    }
+
+    details.unrated-fold > summary::-webkit-details-marker { display: none; }
+
+    details.unrated-fold[open] > summary {
+
+      border-bottom: 1px solid var(--border);
+
+      color: var(--text);
+
+    }
+
+    .unrated-body {
+
+      padding: 10px;
+
+      display: flex;
+
+      flex-direction: column;
+
+      gap: 8px;
+
+    }
+
+
 
     /* Loading & Empty */
+
     .state-box {
+
       background: var(--card);
+
       border: 1px solid var(--border);
+
       border-radius: var(--radius-lg);
+
       padding: 32px 18px;
+
       text-align: center;
+
       color: var(--text-muted);
+
       font-size: 14px;
+
       line-height: 1.5;
+
     }
+
+
 
     .spinner {
+
       width: 28px;
+
       height: 28px;
+
       border-radius: 50%;
+
       border: 3px solid rgba(46, 204, 113, 0.2);
+
       border-top-color: var(--accent);
+
       animation: spin 0.8s linear infinite;
+
       margin: 0 auto 12px;
+
     }
+
     @keyframes spin { to { transform: rotate(360deg); } }
 
+
+
     /* Modal */
+
     .modal-backdrop {
+
       position: fixed;
+
       inset: 0;
+
       z-index: 100;
+
       background: rgba(3, 8, 5, 0.82);
+
       backdrop-filter: blur(6px);
+
       display: none;
+
       align-items: flex-end;
+
       justify-content: center;
+
       padding: 12px;
+
     }
+
     .modal-backdrop.open { display: flex; }
+
     @media (min-width: 560px) {
+
       .modal-backdrop { align-items: center; padding: 24px; }
+
     }
+
+
 
     .modal {
+
       width: 100%;
+
       max-width: 480px;
+
       max-height: 90dvh;
+
       overflow-y: auto;
+
       background: var(--card);
+
       border: 1px solid var(--border-strong);
+
       border-radius: 22px;
+
       padding: 18px;
+
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+
     }
+
+
 
     .modal-top {
+
       display: flex;
+
       justify-content: space-between;
+
       align-items: flex-start;
+
       gap: 12px;
+
       margin-bottom: 14px;
+
     }
+
+
 
     .modal-title {
+
       margin: 6px 0 0;
+
       font-size: 20px;
+
       font-weight: 800;
+
       line-height: 1.2;
+
       letter-spacing: -0.02em;
+
     }
+
+
 
     .modal-close {
+
       width: 34px;
+
       height: 34px;
+
       border-radius: 50%;
+
       border: 1px solid var(--border);
+
       background: var(--forest);
+
       color: var(--text);
+
       font-size: 18px;
+
       cursor: pointer;
+
       display: flex;
+
       align-items: center;
+
       justify-content: center;
+
       flex-shrink: 0;
+
     }
+
+
 
     .modal-hero {
+
       width: 100%;
+
       max-height: 300px;
+
       background: #040906;
+
       border-radius: 14px;
+
       overflow: hidden;
+
       display: flex;
+
       align-items: center;
+
       justify-content: center;
+
       margin-bottom: 14px;
+
       padding: 6px;
+
     }
+
     .modal-hero img {
+
       max-width: 100%;
+
       max-height: 288px;
+
       width: auto;
+
       height: auto;
+
       object-fit: contain;
+
       display: block;
+
       border-radius: 8px;
+
     }
+
+
 
     .kpi-grid {
+
       display: grid;
+
       grid-template-columns: repeat(3, minmax(0, 1fr));
+
       gap: 8px;
+
       margin-bottom: 14px;
+
     }
+
+
 
     .kpi {
+
       background: var(--forest);
+
       border: 1px solid var(--border);
+
       border-radius: var(--radius-sm);
+
       padding: 10px 8px;
+
       text-align: center;
+
     }
+
     .kpi-val { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; }
+
     .kpi-val.accent { color: var(--accent); }
+
     .kpi-label {
+
       font-size: 10px;
+
       color: var(--text-muted);
+
       text-transform: uppercase;
+
       letter-spacing: 0.06em;
+
       margin-top: 2px;
+
     }
+
+
 
     .raters-box {
+
       background: var(--obsidian);
+
       border: 1px solid var(--border);
+
       border-radius: var(--radius-md);
+
       padding: 10px 12px;
+
       display: flex;
+
       flex-direction: column;
+
       gap: 4px;
+
       margin-bottom: 12px;
+
     }
+
+
 
     .rater-row {
+
       display: flex;
+
       align-items: center;
+
       justify-content: space-between;
+
       gap: 10px;
+
       padding: 7px 0;
+
       border-bottom: 1px solid rgba(46, 204, 113, 0.1);
+
     }
+
     .rater-row:last-child { border-bottom: 0; }
 
+
+
     .rater-name { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+
     .you-tag {
+
       font-size: 10px;
+
       font-weight: 700;
+
       color: #04110A;
+
       background: var(--accent);
+
       padding: 1px 6px;
+
       border-radius: 999px;
+
       text-transform: uppercase;
+
     }
+
+
 
     .rater-score-ro { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
     .rater-score-ro.blank { color: var(--text-muted); font-weight: 500; }
 
+
+
     /* PIN Editor Panel */
+
     .editor-panel {
+
       background: var(--forest);
+
       border: 1px solid var(--border);
+
       border-radius: var(--radius-md);
+
       padding: 12px;
+
     }
+
+
 
     .editor-title {
+
       font-size: 12px;
+
       font-weight: 700;
+
       text-transform: uppercase;
+
       letter-spacing: 0.06em;
+
       color: var(--accent);
+
       margin-bottom: 10px;
+
       display: flex;
+
       justify-content: space-between;
+
       align-items: center;
+
     }
+
+
 
     .link-btn {
+
       background: none;
+
       border: 0;
+
       color: var(--text-muted);
+
       font-size: 11px;
+
       font-weight: 600;
+
       text-decoration: underline;
+
       cursor: pointer;
+
       padding: 0;
+
     }
+
+
 
     .form-grid {
+
       display: grid;
+
       grid-template-columns: 1fr 1fr;
+
       gap: 8px;
+
       margin-bottom: 8px;
+
     }
+
+
 
     .field-label {
+
       display: block;
+
       font-size: 11px;
+
       color: var(--text-muted);
+
       margin-bottom: 4px;
+
       font-weight: 600;
+
     }
+
+
 
     .input, select.input {
+
       width: 100%;
+
       background: var(--obsidian);
+
       border: 1px solid var(--border-strong);
+
       border-radius: 9px;
+
       padding: 9px 10px;
+
       color: var(--text);
+
       font-size: 14px;
+
       font-weight: 600;
+
       outline: none;
+
     }
+
     .input:focus { border-color: var(--accent); }
 
+
+
     .score-action-row {
+
       display: grid;
+
       grid-template-columns: minmax(0, 1fr) auto auto;
+
       gap: 8px;
+
       align-items: end;
+
     }
+
+
 
     .btn {
+
       border: 0;
+
       border-radius: 9px;
+
       padding: 10px 14px;
+
       font-size: 13px;
+
       font-weight: 700;
+
       cursor: pointer;
+
     }
+
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
     .btn-save { background: var(--primary); color: #fff; border: 1px solid var(--accent); }
+
     .btn-clear { background: transparent; color: var(--text-muted); border: 1px solid var(--border); }
 
+
+
     /* Toast */
+
     .toast {
+
       position: fixed;
+
       left: 50%;
-      bottom: calc(18px + var(--safe-bottom));
+
+      bottom: calc(var(--nav-height) + 14px + var(--safe-bottom));
+
       transform: translateX(-50%) translateY(20px);
+
       background: var(--forest);
+
       border: 1px solid var(--accent);
+
       color: var(--text);
+
       padding: 10px 16px;
+
       border-radius: 999px;
+
       font-size: 13px;
+
       font-weight: 600;
+
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+
       opacity: 0;
+
       pointer-events: none;
+
       transition: opacity 0.2s ease, transform 0.2s ease;
+
       z-index: 200;
+
       max-width: calc(100vw - 32px);
+
       text-align: center;
+
     }
+
+    @media (min-width: 700px) {
+
+      .toast { bottom: 22px; }
+
+    }
+
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
     .toast.error { border-color: var(--danger); color: #FFD6D6; }
-  </style>
-</head>
-<body>
-  <div class="app">
-    <div class="setup-banner" id="setupBanner">
-      <strong>Setup needed:</strong> Open <code>index.html</code> and replace <code>PASTE_YOUR_APPS_SCRIPT_EXEC_URL</code> with your deployed Apps Script <code>/exec</code> URL.
-    </div>
+
+  &lt;/style&gt;
+
+&lt;/head&gt;
+
+&lt;body&gt;
+
+  &lt;div class=&quot;app&quot;&gt;
+
+    &lt;div class=&quot;setup-banner&quot; id=&quot;setupBanner&quot;&gt;
+
+      &lt;strong&gt;Setup needed:&lt;/strong&gt; Open &lt;code&gt;index.html&lt;/code&gt; and replace &lt;code&gt;PASTE_YOUR_APPS_SCRIPT_EXEC_URL&lt;/code&gt; with your deployed Apps Script &lt;code&gt;/exec&lt;/code&gt; URL.
+
+    &lt;/div&gt;
+
+
 
     <header class="header">
+
       <div class="brand">
+
         <img class="brand-icon" src="icon-192.png" alt="MR">
+
         <div>
+
           <div class="brand-title">Marvel Film Rankings</div>
+
           <div class="brand-sub" id="subtitle">Loading rankings...</div>
+
         </div>
+
       </div>
+
       <button type="button" class="user-badge" id="userBadge" title="Tap to change saved rater/PIN">
+
         <span class="user-dot idle" id="userDot"></span>
+
         <span id="userLabel">Sign in</span>
+
       </button>
+
     </header>
 
-    <section id="top5Section" style="display:none;">
-      <div class="section-head">
-        <h2>Top 5</h2>
-        <span class="section-meta">Group Leaders</span>
+
+
+    <!-- Desktop Compact Tab Bar -->
+
+    <nav class="desktop-nav" aria-label="Primary views">
+
+      <button type="button" class="dtab active" data-view="final">Final Ranks</button>
+
+      <button type="button" class="dtab" data-view="top5">Top 5</button>
+
+      <button type="button" class="dtab" data-view="raters">Ranks</button>
+
+    </nav>
+
+
+
+    <!-- VIEW 1: Final Ranks (Default) -->
+
+    <section class="view active" id="view-final">
+
+      <div class="controls">
+
+        <div class="search-wrap">
+
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+
+            <circle cx="11" cy="11" r="7"></circle>
+
+            <path d="M20 20l-3.5-3.5"></path>
+
+          </svg>
+
+          <input class="search-input" id="searchInput" type="search" placeholder="Search films, TV shows, specials..." autocomplete="off">
+
+        </div>
+
+        <div class="filter-row" id="filterRow">
+
+          <button type="button" class="pill active" data-filter="All">All</button>
+
+          <button type="button" class="pill" data-filter="Movie">Movies</button>
+
+          <button type="button" class="pill" data-filter="TV Show">TV Shows</button>
+
+          <button type="button" class="pill" data-filter="Special">Specials</button>
+
+        </div>
+
       </div>
-      <div class="top5-strip" id="top5Strip"></div>
+
+
+
+      <div class="section-head">
+
+        <h2>Final Ranks</h2>
+
+        <span class="section-meta" id="countMeta">0 titles</span>
+
+      </div>
+
+
+
+      <div class="deck" id="ranksDeck">
+
+        <div class="state-box">
+
+          <div class="spinner"></div>
+
+          Fetching live Marvel rankings...
+
+        </div>
+
+      </div>
+
     </section>
 
-    <div class="controls">
-      <div class="search-wrap">
-        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-          <circle cx="11" cy="11" r="7"></circle>
-          <path d="M20 20l-3.5-3.5"></path>
-        </svg>
-        <input class="search-input" id="searchInput" type="search" placeholder="Search films, TV shows, specials..." autocomplete="off">
-      </div>
-      <div class="filter-row" id="filterRow">
-        <button type="button" class="pill active" data-filter="All">All</button>
-        <button type="button" class="pill" data-filter="Movie">Movies</button>
-        <button type="button" class="pill" data-filter="TV Show">TV Shows</button>
-        <button type="button" class="pill" data-filter="Special">Specials</button>
-      </div>
-    </div>
 
-    <div class="section-head">
-      <h2>Final Ranks</h2>
-      <span class="section-meta" id="countMeta">0 titles</span>
-    </div>
 
-    <div class="deck" id="ranksDeck">
-      <div class="state-box">
-        <div class="spinner"></div>
-        Fetching live Marvel rankings...
-      </div>
-    </div>
-  </div>
+    <!-- VIEW 2: Dedicated Top 5 Showcase -->
 
-  <!-- Detail & PIN Edit Modal -->
-  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal">
-      <div class="modal-top">
-        <div>
-          <span class="cat-tag" id="modalCat">Movie</span>
-          <h3 class="modal-title" id="modalTitle">Title</h3>
-        </div>
-        <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">&times;</button>
+    <section class="view" id="view-top5">
+
+      <div class="section-head">
+
+        <h2>Top 5 Showcase</h2>
+
+        <span class="section-meta">Group Leaders</span>
+
       </div>
-      <div class="modal-hero" id="modalHero"></div>
-      <div class="kpi-grid">
-        <div class="kpi">
-          <div class="kpi-val accent" id="modalScore">—</div>
-          <div class="kpi-label">Group Score</div>
+
+      <div class="top5-list" id="top5List">
+
+        <div class="state-box">
+
+          <div class="spinner"></div>
+
+          Loading Top 5...
+
         </div>
-        <div class="kpi">
-          <div class="kpi-val" id="modalRtCritic">—</div>
-          <div class="kpi-label">RT Critic</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-val" id="modalRtAudience">—</div>
-          <div class="kpi-label">RT Audience</div>
-        </div>
+
       </div>
-      <div class="raters-box" id="modalRaters"></div>
+
+    </section>
+
+
+
+    <!-- VIEW 3: Dedicated Raters Personal Rankings -->
+
+    <section class="view" id="view-raters">
+
+      <div class="section-head">
+
+        <h2>Personal Rankings</h2>
+
+        <span class="section-meta" id="raterCountMeta">Sorted high → low</span>
+
+      </div>
+
+      <div class="rater-pills" id="raterPills"></div>
+
+      <div class="rater-stats" id="raterStats"></div>
+
+      <div class="deck" id="raterDeck">
+
+        <div class="state-box">
+
+          <div class="spinner"></div>
+
+          Loading rater rankings...
+
+        </div>
+
+      </div>
+
+      <div id="unratedContainer"></div>
+
+    </section>
+
+  &lt;/div&gt;
+
+
+
+  &lt;!-- Mobile Bottom Navigation Bar --&gt;
+
+  &lt;nav class=&quot;bottom-nav&quot; aria-label=&quot;Primary views&quot;&gt;
+
+    &lt;button type=&quot;button&quot; class=&quot;bnav-btn active&quot; data-view=&quot;final&quot;&gt;
+
+      &lt;svg width=&quot;20&quot; height=&quot;20&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;
+
+        &lt;line x1=&quot;8&quot; y1=&quot;6&quot; x2=&quot;21&quot; y2=&quot;6&quot;&gt;&lt;/line&gt;
+
+        &lt;line x1=&quot;8&quot; y1=&quot;12&quot; x2=&quot;21&quot; y2=&quot;12&quot;&gt;&lt;/line&gt;
+
+        &lt;line x1=&quot;8&quot; y1=&quot;18&quot; x2=&quot;21&quot; y2=&quot;18&quot;&gt;&lt;/line&gt;
+
+        &lt;line x1=&quot;3&quot; y1=&quot;6&quot; x2=&quot;3.01&quot; y2=&quot;6&quot;&gt;&lt;/line&gt;
+
+        &lt;line x1=&quot;3&quot; y1=&quot;12&quot; x2=&quot;3.01&quot; y2=&quot;12&quot;&gt;&lt;/line&gt;
+
+        &lt;line x1=&quot;3&quot; y1=&quot;18&quot; x2=&quot;3.01&quot; y2=&quot;18&quot;&gt;&lt;/line&gt;
+
+      &lt;/svg&gt;
+
+      &lt;span&gt;Final Ranks&lt;/span&gt;
+
+    &lt;/button&gt;
+
+    &lt;button type=&quot;button&quot; class=&quot;bnav-btn&quot; data-view=&quot;top5&quot;&gt;
+
+      &lt;svg width=&quot;20&quot; height=&quot;20&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;
+
+        &lt;polygon points=&quot;12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2&quot;&gt;&lt;/polygon&gt;
+
+      &lt;/svg&gt;
+
+      &lt;span&gt;Top 5&lt;/span&gt;
+
+    &lt;/button&gt;
+
+    &lt;button type=&quot;button&quot; class=&quot;bnav-btn&quot; data-view=&quot;raters&quot;&gt;
+
+      &lt;svg width=&quot;20&quot; height=&quot;20&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;
+
+        &lt;path d=&quot;M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2&quot;&gt;&lt;/path&gt;
+
+        &lt;circle cx=&quot;9&quot; cy=&quot;7&quot; r=&quot;4&quot;&gt;&lt;/circle&gt;
+
+        &lt;path d=&quot;M23 21v-2a4 4 0 0 0-3-3.87&quot;&gt;&lt;/path&gt;
+
+        &lt;path d=&quot;M16 3.13a4 4 0 0 1 0 7.75&quot;&gt;&lt;/path&gt;
+
+      &lt;/svg&gt;
+
+      &lt;span&gt;Ranks&lt;/span&gt;
+
+    &lt;/button&gt;
+
+  &lt;/nav&gt;
+
+
+
+  &lt;!-- Detail &amp; PIN Edit Modal --&gt;
+
+  &lt;div class=&quot;modal-backdrop&quot; id=&quot;modalBackdrop&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;modalTitle&quot;&gt;
+
+    &lt;div class=&quot;modal&quot;&gt;
+
+      &lt;div class=&quot;modal-top&quot;&gt;
+
+        &lt;div&gt;
+
+          &lt;span class=&quot;cat-tag&quot; id=&quot;modalCat&quot;&gt;Movie&lt;/span&gt;
+
+          &lt;h3 class=&quot;modal-title&quot; id=&quot;modalTitle&quot;&gt;Title&lt;/h3&gt;
+
+        &lt;/div&gt;
+
+        &lt;button type=&quot;button&quot; class=&quot;modal-close&quot; id=&quot;modalClose&quot; aria-label=&quot;Close modal&quot;&gt;&amp;times;&lt;/button&gt;
+
+      &lt;/div&gt;
+
+      &lt;div class=&quot;modal-hero&quot; id=&quot;modalHero&quot;&gt;&lt;/div&gt;
+
+      &lt;div class=&quot;kpi-grid&quot;&gt;
+
+        &lt;div class=&quot;kpi&quot;&gt;
+
+          &lt;div class=&quot;kpi-val accent&quot; id=&quot;modalScore&quot;&gt;—&lt;/div&gt;
+
+          &lt;div class=&quot;kpi-label&quot;&gt;Group Score&lt;/div&gt;
+
+        &lt;/div&gt;
+
+        &lt;div class=&quot;kpi&quot;&gt;
+
+          &lt;div class=&quot;kpi-val&quot; id=&quot;modalRtCritic&quot;&gt;—&lt;/div&gt;
+
+          &lt;div class=&quot;kpi-label&quot;&gt;RT Critic&lt;/div&gt;
+
+        &lt;/div&gt;
+
+        &lt;div class=&quot;kpi&quot;&gt;
+
+          &lt;div class=&quot;kpi-val&quot; id=&quot;modalRtAudience&quot;&gt;—&lt;/div&gt;
+
+          &lt;div class=&quot;kpi-label&quot;&gt;RT Audience&lt;/div&gt;
+
+        &lt;/div&gt;
+
+      &lt;/div&gt;
+
+      &lt;div class=&quot;raters-box&quot; id=&quot;modalRaters&quot;&gt;&lt;/div&gt;
+
+
 
       <div class="editor-panel">
+
         <div class="editor-title">
+
           <span>Update Score</span>
+
           <button type="button" class="link-btn" id="forgetPinBtn">Forget saved PIN</button>
+
         </div>
+
         <div class="form-grid">
+
           <div>
+
             <label class="field-label" for="editorName">Signed in as</label>
+
             <select class="input" id="editorName"></select>
+
           </div>
+
           <div>
+
             <label class="field-label" for="editorPin">4-digit PIN</label>
+
             <input class="input" id="editorPin" type="password" inputmode="numeric" maxlength="8" placeholder="••••">
+
           </div>
+
         </div>
+
         <div id="targetRaterWrap" style="margin-bottom:8px; display:none;">
+
           <label class="field-label" for="targetRater">Column to update (Admin)</label>
+
           <select class="input" id="targetRater"></select>
+
         </div>
+
         <div class="score-action-row">
+
           <div>
+
             <label class="field-label" for="editorScore">Score (0–10)</label>
+
             <input class="input" id="editorScore" type="number" step="0.01" min="0" max="10" inputmode="decimal" placeholder="e.g. 8.50">
+
           </div>
+
           <button type="button" class="btn btn-save" id="saveScoreBtn">Save</button>
+
           <button type="button" class="btn btn-clear" id="clearScoreBtn">Clear</button>
+
         </div>
+
       </div>
+
     </div>
-  </div>
 
-  <!-- Sign-in Modal (Name + PIN remembered in localStorage) -->
-  <div class="modal-backdrop" id="authBackdrop" role="dialog" aria-modal="true" aria-labelledby="authTitle">
-    <div class="modal" style="max-width:360px;">
-      <div class="modal-top">
-        <h3 class="modal-title" id="authTitle" style="margin-top:0;">Your Rater Profile</h3>
-        <button type="button" class="modal-close" id="authClose" aria-label="Close">&times;</button>
-      </div>
-      <p style="font-size:13px; color:var(--text-muted); margin:0 0 12px; line-height:1.45;">
-        Saved only on this phone so you don't have to re-enter your PIN each time you rate a film.
-      </p>
-      <div style="display:flex; flex-direction:column; gap:10px;">
-        <div>
-          <label class="field-label" for="authName">Name</label>
-          <select class="input" id="authName"></select>
-        </div>
-        <div>
-          <label class="field-label" for="authPin">4-digit PIN</label>
-          <input class="input" id="authPin" type="password" inputmode="numeric" maxlength="8" placeholder="••••">
-        </div>
-        <div style="display:flex; gap:8px; margin-top:4px;">
-          <button type="button" class="btn btn-save" id="authSaveBtn" style="flex:1;">Save on Device</button>
-          <button type="button" class="btn btn-clear" id="authClearBtn">Clear</button>
-        </div>
-      </div>
-    </div>
-  </div>
+  &lt;/div&gt;
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script>
+
+  &lt;!-- Sign-in Modal (Name + PIN remembered in localStorage) --&gt;
+
+  &lt;div class=&quot;modal-backdrop&quot; id=&quot;authBackdrop&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;authTitle&quot;&gt;
+
+    &lt;div class=&quot;modal&quot; style=&quot;max-width:360px;&quot;&gt;
+
+      &lt;div class=&quot;modal-top&quot;&gt;
+
+        &lt;h3 class=&quot;modal-title&quot; id=&quot;authTitle&quot; style=&quot;margin-top:0;&quot;&gt;Your Rater Profile&lt;/h3&gt;
+
+        &lt;button type=&quot;button&quot; class=&quot;modal-close&quot; id=&quot;authClose&quot; aria-label=&quot;Close&quot;&gt;&amp;times;&lt;/button&gt;
+
+      &lt;/div&gt;
+
+      &lt;p style=&quot;font-size:13px; color:var(--text-muted); margin:0 0 12px; line-height:1.45;&quot;&gt;
+
+        Saved only on this phone so you don&#39;t have to re-enter your PIN each time you rate a film.
+
+      &lt;/p&gt;
+
+      &lt;div style=&quot;display:flex; flex-direction:column; gap:10px;&quot;&gt;
+
+        &lt;div&gt;
+
+          &lt;label class=&quot;field-label&quot; for=&quot;authName&quot;&gt;Name&lt;/label&gt;
+
+          &lt;select class=&quot;input&quot; id=&quot;authName&quot;&gt;&lt;/select&gt;
+
+        &lt;/div&gt;
+
+        &lt;div&gt;
+
+          &lt;label class=&quot;field-label&quot; for=&quot;authPin&quot;&gt;4-digit PIN&lt;/label&gt;
+
+          &lt;input class=&quot;input&quot; id=&quot;authPin&quot; type=&quot;password&quot; inputmode=&quot;numeric&quot; maxlength=&quot;8&quot; placeholder=&quot;••••&quot;&gt;
+
+        &lt;/div&gt;
+
+        &lt;div style=&quot;display:flex; gap:8px; margin-top:4px;&quot;&gt;
+
+          &lt;button type=&quot;button&quot; class=&quot;btn btn-save&quot; id=&quot;authSaveBtn&quot; style=&quot;flex:1;&quot;&gt;Save on Device&lt;/button&gt;
+
+          &lt;button type=&quot;button&quot; class=&quot;btn btn-clear&quot; id=&quot;authClearBtn&quot;&gt;Clear&lt;/button&gt;
+
+        &lt;/div&gt;
+
+      &lt;/div&gt;
+
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+
+
+
+  &lt;div class=&quot;toast&quot; id=&quot;toast&quot; role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+
+
+
+  &lt;script&gt;
+
     // =========================================================================
+
     // CONFIGURATION: Paste your deployed Google Apps Script Web App /exec URL
-    // =========================================================================
-    const API_URL = "https://script.google.com/macros/s/AKfycbynMH9HsQfCK03nh8r-AxhKGVqssDNjlnnH11_TlAIYTjh7lV32sTpJxhbrQZJPG8aAPQ/exec";
 
-    const STORAGE_KEY = "marvel_ranks_profile_v1";
+    // =========================================================================
+
+    const API_URL = &quot;https://script.google.com/macros/s/AKfycbynMH9HsQfCK03nh8r-AxhKGVqssDNjlnnH11_TlAIYTjh7lV32sTpJxhbrQZJPG8aAPQ/exec&quot;;
+
+
+
+    const STORAGE_KEY = &quot;marvel_ranks_profile_v1&quot;;
+
+
 
     (function () {
+
       const state = {
+
         data: null,
-        filter: 'All',
-        query: '',
+
+        activeView: &#39;final&#39;,
+
+        selectedRater: null,
+
+        filter: &#39;All&#39;,
+
+        query: &#39;&#39;,
+
         activeFilmKey: null,
+
         profile: loadProfile(),
+
         toastTimer: null
+
       };
+
+
 
       const el = {
-        setupBanner: document.getElementById('setupBanner'),
-        subtitle: document.getElementById('subtitle'),
-        userBadge: document.getElementById('userBadge'),
-        userDot: document.getElementById('userDot'),
-        userLabel: document.getElementById('userLabel'),
-        top5Section: document.getElementById('top5Section'),
-        top5Strip: document.getElementById('top5Strip'),
-        searchInput: document.getElementById('searchInput'),
-        filterRow: document.getElementById('filterRow'),
-        countMeta: document.getElementById('countMeta'),
-        ranksDeck: document.getElementById('ranksDeck'),
-        modalBackdrop: document.getElementById('modalBackdrop'),
-        modalClose: document.getElementById('modalClose'),
-        modalCat: document.getElementById('modalCat'),
-        modalTitle: document.getElementById('modalTitle'),
-        modalHero: document.getElementById('modalHero'),
-        modalScore: document.getElementById('modalScore'),
-        modalRtCritic: document.getElementById('modalRtCritic'),
-        modalRtAudience: document.getElementById('modalRtAudience'),
-        modalRaters: document.getElementById('modalRaters'),
-        editorName: document.getElementById('editorName'),
-        editorPin: document.getElementById('editorPin'),
-        targetRaterWrap: document.getElementById('targetRaterWrap'),
-        targetRater: document.getElementById('targetRater'),
-        editorScore: document.getElementById('editorScore'),
-        saveScoreBtn: document.getElementById('saveScoreBtn'),
-        clearScoreBtn: document.getElementById('clearScoreBtn'),
-        forgetPinBtn: document.getElementById('forgetPinBtn'),
-        authBackdrop: document.getElementById('authBackdrop'),
-        authClose: document.getElementById('authClose'),
-        authName: document.getElementById('authName'),
-        authPin: document.getElementById('authPin'),
-        authSaveBtn: document.getElementById('authSaveBtn'),
-        authClearBtn: document.getElementById('authClearBtn'),
-        toast: document.getElementById('toast')
+
+        setupBanner: document.getElementById(&#39;setupBanner&#39;),
+
+        subtitle: document.getElementById(&#39;subtitle&#39;),
+
+        userBadge: document.getElementById(&#39;userBadge&#39;),
+
+        userDot: document.getElementById(&#39;userDot&#39;),
+
+        userLabel: document.getElementById(&#39;userLabel&#39;),
+
+        views: {
+
+          final: document.getElementById(&#39;view-final&#39;),
+
+          top5: document.getElementById(&#39;view-top5&#39;),
+
+          raters: document.getElementById(&#39;view-raters&#39;)
+
+        },
+
+        navButtons: document.querySelectorAll(&#39;[data-view]&#39;),
+
+        searchInput: document.getElementById(&#39;searchInput&#39;),
+
+        filterRow: document.getElementById(&#39;filterRow&#39;),
+
+        countMeta: document.getElementById(&#39;countMeta&#39;),
+
+        ranksDeck: document.getElementById(&#39;ranksDeck&#39;),
+
+        top5List: document.getElementById(&#39;top5List&#39;),
+
+        raterPills: document.getElementById(&#39;raterPills&#39;),
+
+        raterStats: document.getElementById(&#39;raterStats&#39;),
+
+        raterCountMeta: document.getElementById(&#39;raterCountMeta&#39;),
+
+        raterDeck: document.getElementById(&#39;raterDeck&#39;),
+
+        unratedContainer: document.getElementById(&#39;unratedContainer&#39;),
+
+        modalBackdrop: document.getElementById(&#39;modalBackdrop&#39;),
+
+        modalClose: document.getElementById(&#39;modalClose&#39;),
+
+        modalCat: document.getElementById(&#39;modalCat&#39;),
+
+        modalTitle: document.getElementById(&#39;modalTitle&#39;),
+
+        modalHero: document.getElementById(&#39;modalHero&#39;),
+
+        modalScore: document.getElementById(&#39;modalScore&#39;),
+
+        modalRtCritic: document.getElementById(&#39;modalRtCritic&#39;),
+
+        modalRtAudience: document.getElementById(&#39;modalRtAudience&#39;),
+
+        modalRaters: document.getElementById(&#39;modalRaters&#39;),
+
+        editorName: document.getElementById(&#39;editorName&#39;),
+
+        editorPin: document.getElementById(&#39;editorPin&#39;),
+
+        targetRaterWrap: document.getElementById(&#39;targetRaterWrap&#39;),
+
+        targetRater: document.getElementById(&#39;targetRater&#39;),
+
+        editorScore: document.getElementById(&#39;editorScore&#39;),
+
+        saveScoreBtn: document.getElementById(&#39;saveScoreBtn&#39;),
+
+        clearScoreBtn: document.getElementById(&#39;clearScoreBtn&#39;),
+
+        forgetPinBtn: document.getElementById(&#39;forgetPinBtn&#39;),
+
+        authBackdrop: document.getElementById(&#39;authBackdrop&#39;),
+
+        authClose: document.getElementById(&#39;authClose&#39;),
+
+        authName: document.getElementById(&#39;authName&#39;),
+
+        authPin: document.getElementById(&#39;authPin&#39;),
+
+        authSaveBtn: document.getElementById(&#39;authSaveBtn&#39;),
+
+        authClearBtn: document.getElementById(&#39;authClearBtn&#39;),
+
+        toast: document.getElementById(&#39;toast&#39;)
+
       };
 
+
+
       function isConfigured() {
-        return API_URL && API_URL.startsWith('https://') && !API_URL.includes('PASTE_YOUR');
+
+        return API_URL &amp;&amp; API_URL.startsWith(&#39;https://&#39;) &amp;&amp; !API_URL.includes(&#39;PASTE_YOUR&#39;);
+
       }
+
+
 
       function loadProfile() {
+
         try {
+
           const raw = localStorage.getItem(STORAGE_KEY);
-          return raw ? JSON.parse(raw) : { name: 'Trevor', pin: '' };
+
+          return raw ? JSON.parse(raw) : { name: &#39;Trevor&#39;, pin: &#39;&#39; };
+
         } catch (e) {
-          return { name: 'Trevor', pin: '' };
+
+          return { name: &#39;Trevor&#39;, pin: &#39;&#39; };
+
         }
+
       }
+
+
 
       function saveProfile(name, pin) {
-        state.profile = { name: name || 'Trevor', pin: pin || '' };
+
+        state.profile = { name: name || &#39;Trevor&#39;, pin: pin || &#39;&#39; };
+
         try {
+
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state.profile));
+
         } catch (e) { /* ignore storage errors */ }
+
         renderUserBadge();
+
       }
+
+
 
       function clearProfile() {
-        state.profile = { name: 'Trevor', pin: '' };
+
+        state.profile = { name: &#39;Trevor&#39;, pin: &#39;&#39; };
+
         try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
+
         renderUserBadge();
+
       }
+
+
 
       function fmt(val) {
-        if (val === null || val === undefined || val === '' || isNaN(Number(val))) return '—';
+
+        if (val === null || val === undefined || val === &#39;&#39; || isNaN(Number(val))) return &#39;—&#39;;
+
         return Number(val).toFixed(2);
+
       }
+
+
+
+      function ordinal(n) {
+
+        const s = [&#39;th&#39;, &#39;st&#39;, &#39;nd&#39;, &#39;rd&#39;];
+
+        const v = n % 100;
+
+        return n + (s[(v - 20) % 10] || s[v] || s[0]);
+
+      }
+
+
 
       function catClass(cat) {
-        if (cat === 'TV Show') return 'tv';
-        if (cat === 'Special') return 'special';
-        return '';
+
+        if (cat === &#39;TV Show&#39;) return &#39;tv&#39;;
+
+        if (cat === &#39;Special&#39;) return &#39;special&#39;;
+
+        return &#39;&#39;;
+
       }
+
+
 
       function esc(str) {
-        return String(str || '').replace(/[&<>"']/g, function (c) {
-          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+
+        return String(str || &#39;&#39;).replace(/[&amp;&lt;&gt;&quot;&#39;]/g, function (c) {
+
+          return { &#39;&amp;&#39;: &#39;&amp;amp;&#39;, &#39;&lt;&#39;: &#39;&amp;lt;&#39;, &#39;&gt;&#39;: &#39;&amp;gt;&#39;, &#39;&quot;&#39;: &#39;&amp;quot;&#39;, &quot;&#39;&quot;: &#39;&amp;#39;&#39; }[c];
+
         });
+
       }
+
+
 
       function showToast(msg, isError) {
+
         clearTimeout(state.toastTimer);
+
         el.toast.textContent = msg;
-        el.toast.className = 'toast show' + (isError ? ' error' : '');
+
+        el.toast.className = &#39;toast show&#39; + (isError ? &#39; error&#39; : &#39;&#39;);
+
         state.toastTimer = setTimeout(function () {
-          el.toast.className = 'toast';
+
+          el.toast.className = &#39;toast&#39;;
+
         }, 3400);
+
       }
+
+
+
+      function switchView(viewName) {
+
+        if (!el.views[viewName]) return;
+
+        state.activeView = viewName;
+
+        Object.keys(el.views).forEach(function (k) {
+
+          el.views[k].classList.toggle(&#39;active&#39;, k === viewName);
+
+        });
+
+        el.navButtons.forEach(function (btn) {
+
+          btn.classList.toggle(&#39;active&#39;, btn.getAttribute(&#39;data-view&#39;) === viewName);
+
+        });
+
+        window.scrollTo({ top: 0, behavior: &#39;smooth&#39; });
+
+      }
+
+
 
       function renderUserBadge() {
-        if (state.profile && state.profile.pin) {
+
+        if (state.profile &amp;&amp; state.profile.pin) {
+
           el.userLabel.textContent = state.profile.name;
-          el.userDot.className = 'user-dot';
+
+          el.userDot.className = &#39;user-dot&#39;;
+
         } else {
-          el.userLabel.textContent = 'Sign in';
-          el.userDot.className = 'user-dot idle';
+
+          el.userLabel.textContent = &#39;Sign in&#39;;
+
+          el.userDot.className = &#39;user-dot idle&#39;;
+
         }
+
       }
+
+
+
+      function getRatersList() {
+
+        return (state.data &amp;&amp; state.data.raters) || [&#39;Trevor&#39;, &#39;Nicholas&#39;, &#39;Jake&#39;, &#39;Lane&#39;];
+
+      }
+
+
 
       function populateRaterSelects() {
-        const raters = (state.data && state.data.raters) || ['Trevor', 'Nicholas', 'Jake', 'Lane'];
+
+        const raters = getRatersList();
+
         const optionsHtml = raters.map(function (r) {
-          return '<option value="' + esc(r) + '">' + esc(r) + '</option>';
-        }).join('');
+
+          return &#39;&lt;option value=&quot;&#39; + esc(r) + &#39;&quot;&gt;&#39; + esc(r) + &#39;&lt;/option&gt;&#39;;
+
+        }).join(&#39;&#39;);
+
         el.editorName.innerHTML = optionsHtml;
+
         el.targetRater.innerHTML = optionsHtml;
+
         el.authName.innerHTML = optionsHtml;
 
+
+
         el.editorName.value = state.profile.name || raters[0];
+
         el.authName.value = state.profile.name || raters[0];
+
+
+
+        if (!state.selectedRater || raters.indexOf(state.selectedRater) === -1) {
+
+          state.selectedRater = (state.profile &amp;&amp; state.profile.pin &amp;&amp; raters.indexOf(state.profile.name) !== -1)
+
+            ? state.profile.name
+
+            : raters[0];
+
+        }
+
       }
+
+
+
+      function renderAllViews() {
+
+        renderFinalRanks();
+
+        renderTop5View();
+
+        renderRatersView();
+
+      }
+
+
 
       async function loadRankings(preserveModal) {
+
         if (!isConfigured()) {
-          el.setupBanner.classList.add('show');
-          el.subtitle.textContent = 'Waiting for API URL';
-          el.ranksDeck.innerHTML = '<div class="state-box">Paste your Apps Script <code>/exec</code> URL into <code>API_URL</code> at the top of <code>index.html</code> to load live rankings.</div>';
+
+          el.setupBanner.classList.add(&#39;show&#39;);
+
+          el.subtitle.textContent = &#39;Waiting for API URL&#39;;
+
+          const msg = &#39;&lt;div class=&quot;state-box&quot;&gt;Paste your Apps Script &lt;code&gt;/exec&lt;/code&gt; URL into &lt;code&gt;API_URL&lt;/code&gt; at the top of &lt;code&gt;index.html&lt;/code&gt; to load live rankings.&lt;/div&gt;&#39;;
+
+          el.ranksDeck.innerHTML = msg;
+
+          el.top5List.innerHTML = msg;
+
+          el.raterDeck.innerHTML = msg;
+
           return;
+
         }
+
+
 
         try {
-          const res = await fetch(API_URL, { method: 'GET', cache: 'no-store' });
+
+          const res = await fetch(API_URL, { method: &#39;GET&#39;, cache: &#39;no-store&#39; });
+
           const json = await res.json();
+
           if (!json || !json.ok) {
-            throw new Error((json && json.error) || 'Invalid response from API');
+
+            throw new Error((json &amp;&amp; json.error) || &#39;Invalid response from API&#39;);
+
           }
+
           state.data = json;
-          el.setupBanner.classList.remove('show');
+
+          el.setupBanner.classList.remove(&#39;show&#39;);
+
           populateRaterSelects();
-          el.subtitle.textContent = json.rankings.length + ' ranked titles';
-          renderTop5();
-          renderDeck();
-          if (preserveModal && state.activeFilmKey) {
+
+          el.subtitle.textContent = json.rankings.length + &#39; ranked titles&#39;;
+
+          renderAllViews();
+
+          if (preserveModal &amp;&amp; state.activeFilmKey) {
+
             const updated = json.rankings.find(function (f) { return f.key === state.activeFilmKey; });
+
             if (updated) openModal(updated);
+
           }
+
         } catch (err) {
-          const msg = err && err.message ? err.message : String(err);
-          el.subtitle.textContent = 'Offline / load error';
+
+          const msg = err &amp;&amp; err.message ? err.message : String(err);
+
+          el.subtitle.textContent = &#39;Offline / load error&#39;;
+
           if (!state.data) {
-            el.ranksDeck.innerHTML = '<div class="state-box">Could not load live rankings:<br>' + esc(msg) + '</div>';
+
+            const box = &#39;&lt;div class=&quot;state-box&quot;&gt;Could not load live rankings:&lt;br&gt;&#39; + esc(msg) + &#39;&lt;/div&gt;&#39;;
+
+            el.ranksDeck.innerHTML = box;
+
+            el.top5List.innerHTML = box;
+
+            el.raterDeck.innerHTML = box;
+
           }
-          showToast('Load error: ' + msg, true);
+
+          showToast(&#39;Load error: &#39; + msg, true);
+
         }
+
       }
 
-      function renderTop5() {
-        const d = state.data;
-        if (!d || !d.top5 || d.top5.length === 0) {
-          el.top5Section.style.display = 'none';
-          return;
-        }
-        el.top5Section.style.display = 'block';
-        el.top5Strip.innerHTML = d.top5.map(function (item) {
-          const poster = item.posterUrl
-            ? '<img src="' + esc(item.posterUrl) + '" alt="' + esc(item.title) + '" loading="lazy">'
-            : '<div class="poster-fallback">' + esc(item.title) + '</div>';
-          return '<button type="button" class="top5-card" data-key="' + esc(item.key) + '">' +
-            '<div class="top5-poster-wrap">' + poster + '<span class="top5-rank-pill">#' + item.rank + '</span></div>' +
-            '<div class="top5-title">' + esc(item.title) + '</div>' +
-            '<div class="top5-score">' + fmt(item.score) + '</div>' +
-            '</button>';
-        }).join('');
-      }
 
-      function getFiltered() {
-        if (!state.data) return [];
+
+      /* VIEW 1: Final Ranks */
+
+      function renderFinalRanks() {
+
+        if (!state.data) return;
+
         const q = state.query.trim().toLowerCase();
-        return state.data.rankings.filter(function (f) {
-          if (state.filter !== 'All' && f.category !== state.filter) return false;
-          if (q && f.title.toLowerCase().indexOf(q) === -1) return false;
+
+        const list = state.data.rankings.filter(function (f) {
+
+          if (state.filter !== &#39;All&#39; &amp;&amp; f.category !== state.filter) return false;
+
+          if (q &amp;&amp; f.title.toLowerCase().indexOf(q) === -1) return false;
+
           return true;
+
         });
+
+
+
+        el.countMeta.textContent = list.length + (list.length === 1 ? &#39; title&#39; : &#39; titles&#39;);
+
+        if (list.length === 0) {
+
+          el.ranksDeck.innerHTML = &#39;&lt;div class=&quot;state-box&quot;&gt;No titles match your search or filter.&lt;/div&gt;&#39;;
+
+          return;
+
+        }
+
+        el.ranksDeck.innerHTML = list.map(function (f) {
+
+          const poster = f.posterUrl
+
+            ? &#39;&lt;img src=&quot;&#39; + esc(f.posterUrl) + &#39;&quot; alt=&quot;&#39; + esc(f.title) + &#39;&quot; loading=&quot;lazy&quot;&gt;&#39;
+
+            : &#39;&lt;div class=&quot;poster-fallback&quot;&gt;No art&lt;/div&gt;&#39;;
+
+          return &#39;&lt;button type=&quot;button&quot; class=&quot;rank-card&quot; data-key=&quot;&#39; + esc(f.key) + &#39;&quot;&gt;&#39; +
+
+            &#39;&lt;div class=&quot;rank-num&#39; + (f.rank &lt;= 3 ? &#39; top3&#39; : &#39;&#39;) + &#39;&quot;&gt;&#39; + f.rank + &#39;&lt;/div&gt;&#39; +
+
+            &#39;&lt;div class=&quot;thumb-wrap&quot;&gt;&#39; + poster + &#39;&lt;/div&gt;&#39; +
+
+            &#39;&lt;div class=&quot;card-body&quot;&gt;&#39; +
+
+              &#39;&lt;div class=&quot;card-title&quot;&gt;&#39; + esc(f.title) + &#39;&lt;/div&gt;&#39; +
+
+              &#39;&lt;div class=&quot;card-meta&quot;&gt;&#39; +
+
+                &#39;&lt;span class=&quot;cat-tag &#39; + catClass(f.category) + &#39;&quot;&gt;&#39; + esc(f.category) + &#39;&lt;/span&gt;&#39; +
+
+                &#39;&lt;span class=&quot;rt-inline&quot;&gt;RT &#39; + fmt(f.rtCritic) + &#39; · Aud &#39; + fmt(f.rtAudience) + &#39;&lt;/span&gt;&#39; +
+
+              &#39;&lt;/div&gt;&#39; +
+
+            &#39;&lt;/div&gt;&#39; +
+
+            &#39;&lt;div class=&quot;score-col&quot;&gt;&#39; +
+
+              &#39;&lt;div class=&quot;score-main&quot;&gt;&#39; + fmt(f.score) + &#39;&lt;/div&gt;&#39; +
+
+              &#39;&lt;div class=&quot;score-label&quot;&gt;Score&lt;/div&gt;&#39; +
+
+            &#39;&lt;/div&gt;&#39; +
+
+          &#39;&lt;/button&gt;&#39;;
+
+        }).join(&#39;&#39;);
+
       }
 
-      function renderDeck() {
-        const list = getFiltered();
-        el.countMeta.textContent = list.length + (list.length === 1 ? ' title' : ' titles');
-        if (list.length === 0) {
-          el.ranksDeck.innerHTML = '<div class="state-box">No titles match your search or filter.</div>';
+
+
+      /* VIEW 2: Dedicated Top 5 Showcase */
+
+      function renderTop5View() {
+
+        if (!state.data) return;
+
+        const raters = getRatersList();
+
+        const byKey = {};
+
+        state.data.rankings.forEach(function (f) { byKey[f.key] = f; });
+
+
+
+        const topItems = (state.data.top5 &amp;&amp; state.data.top5.length &gt; 0)
+
+          ? state.data.top5.slice(0, 5)
+
+          : state.data.rankings.slice(0, 5);
+
+
+
+        if (topItems.length === 0) {
+
+          el.top5List.innerHTML = &#39;&lt;div class=&quot;state-box&quot;&gt;No Top 5 titles available yet.&lt;/div&gt;&#39;;
+
           return;
+
         }
-        el.ranksDeck.innerHTML = list.map(function (f) {
-          const poster = f.posterUrl
-            ? '<img src="' + esc(f.posterUrl) + '" alt="' + esc(f.title) + '" loading="lazy">'
-            : '<div class="poster-fallback">No art</div>';
-          return '<button type="button" class="rank-card" data-key="' + esc(f.key) + '">' +
-            '<div class="rank-num' + (f.rank <= 3 ? ' top3' : '') + '">' + f.rank + '</div>' +
-            '<div class="thumb-wrap">' + poster + '</div>' +
-            '<div class="card-body">' +
-              '<div class="card-title">' + esc(f.title) + '</div>' +
-              '<div class="card-meta">' +
-                '<span class="cat-tag ' + catClass(f.category) + '">' + esc(f.category) + '</span>' +
-                '<span class="rt-inline">RT ' + fmt(f.rtCritic) + ' · Aud ' + fmt(f.rtAudience) + '</span>' +
-              '</div>' +
-            '</div>' +
-            '<div class="score-col">' +
-              '<div class="score-main">' + fmt(f.score) + '</div>' +
-              '<div class="score-label">Score</div>' +
-            '</div>' +
-          '</button>';
-        }).join('');
+
+
+
+        el.top5List.innerHTML = topItems.map(function (item, idx) {
+
+          const rankNum = item.rank || (idx + 1);
+
+          const full = byKey[item.key] || item;
+
+          const poster = (full.posterUrl || item.posterUrl)
+
+            ? &#39;&lt;img src=&quot;&#39; + esc(full.posterUrl || item.posterUrl) + &#39;&quot; alt=&quot;&#39; + esc(full.title || item.title) + &#39;&quot; loading=&quot;lazy&quot;&gt;&#39;
+
+            : &#39;&lt;div class=&quot;poster-fallback&quot;&gt;&#39; + esc(full.title || item.title) + &#39;&lt;/div&gt;&#39;;
+
+          const cat = full.category || item.category || &#39;Movie&#39;;
+
+          const groupScore = item.score !== undefined &amp;&amp; item.score !== null ? item.score : full.score;
+
+
+
+          const ratersHtml = raters.map(function (r) {
+
+            const v = full.scores ? full.scores[r] : null;
+
+            return &#39;&lt;div class=&quot;mini-rater&quot;&gt;&#39; +
+
+              &#39;&lt;div class=&quot;mini-rater-name&quot;&gt;&#39; + esc(r) + &#39;&lt;/div&gt;&#39; +
+
+              &#39;&lt;div class=&quot;mini-rater-val&#39; + (v === null || v === undefined ? &#39; blank&#39; : &#39;&#39;) + &#39;&quot;&gt;&#39; + fmt(v) + &#39;&lt;/div&gt;&#39; +
+
+            &#39;&lt;/div&gt;&#39;;
+
+          }).join(&#39;&#39;);
+
+
+
+          return &#39;&lt;button type=&quot;button&quot; class=&quot;top5-hero-card&#39; + (rankNum === 1 ? &#39; rank-1&#39; : &#39;&#39;) + &#39;&quot; data-key=&quot;&#39; + esc(item.key) + &#39;&quot;&gt;&#39; +
+
+            &#39;&lt;div class=&quot;top5-poster-box&quot;&gt;&#39; +
+
+              poster +
+
+              &#39;&lt;span class=&quot;top5-rank-badge&quot;&gt;&#39; + ordinal(rankNum) + &#39;&lt;/span&gt;&#39; +
+
+            &#39;&lt;/div&gt;&#39; +
+
+            &#39;&lt;div class=&quot;top5-info&quot;&gt;&#39; +
+
+              &#39;&lt;div&gt;&#39; +
+
+                &#39;&lt;div class=&quot;top5-head-row&quot;&gt;&#39; +
+
+                  &#39;&lt;div style=&quot;min-width:0;&quot;&gt;&#39; +
+
+                    &#39;&lt;span class=&quot;cat-tag &#39; + catClass(cat) + &#39;&quot;&gt;&#39; + esc(cat) + &#39;&lt;/span&gt;&#39; +
+
+                    &#39;&lt;div class=&quot;top5-card-title&quot;&gt;&#39; + esc(full.title || item.title) + &#39;&lt;/div&gt;&#39; +
+
+                  &#39;&lt;/div&gt;&#39; +
+
+                  &#39;&lt;div class=&quot;top5-big-score&quot;&gt;&#39; + fmt(groupScore) + &#39;&lt;/div&gt;&#39; +
+
+                &#39;&lt;/div&gt;&#39; +
+
+                &#39;&lt;div class=&quot;top5-rt-row&quot; style=&quot;margin-top:6px;&quot;&gt;&#39; +
+
+                  &#39;&lt;span&gt;RT Critic &lt;b&gt;&#39; + fmt(full.rtCritic) + &#39;&lt;/b&gt;&lt;/span&gt;&#39; +
+
+                  &#39;&lt;span&gt;RT Audience &lt;b&gt;&#39; + fmt(full.rtAudience) + &#39;&lt;/b&gt;&lt;/span&gt;&#39; +
+
+                &#39;&lt;/div&gt;&#39; +
+
+              &#39;&lt;/div&gt;&#39; +
+
+              &#39;&lt;div class=&quot;top5-raters-grid&quot;&gt;&#39; + ratersHtml + &#39;&lt;/div&gt;&#39; +
+
+            &#39;&lt;/div&gt;&#39; +
+
+          &#39;&lt;/button&gt;&#39;;
+
+        }).join(&#39;&#39;);
+
       }
+
+
+
+      /* VIEW 3: Dedicated Raters Personal Rankings */
+
+      function renderRatersView() {
+
+        if (!state.data) return;
+
+        const raters = getRatersList();
+
+        if (!state.selectedRater || raters.indexOf(state.selectedRater) === -1) {
+
+          state.selectedRater = raters[0];
+
+        }
+
+        const activeRater = state.selectedRater;
+
+
+
+        el.raterPills.innerHTML = raters.map(function (r) {
+
+          return &#39;&lt;button type=&quot;button&quot; class=&quot;rater-pill&#39; + (r === activeRater ? &#39; active&#39; : &#39;&#39;) + &#39;&quot; data-rater=&quot;&#39; + esc(r) + &#39;&quot;&gt;&#39; + esc(r) + &#39;&lt;/button&gt;&#39;;
+
+        }).join(&#39;&#39;);
+
+
+
+        const rated = [];
+
+        const unrated = [];
+
+
+
+        state.data.rankings.forEach(function (f) {
+
+          const val = f.scores ? f.scores[activeRater] : null;
+
+          if (val !== null &amp;&amp; val !== undefined &amp;&amp; !isNaN(Number(val))) {
+
+            rated.push({ film: f, personal: Number(val) });
+
+          } else {
+
+            unrated.push(f);
+
+          }
+
+        });
+
+
+
+        rated.sort(function (a, b) {
+
+          if (b.personal !== a.personal) return b.personal - a.personal;
+
+          const bGroup = b.film.score !== null &amp;&amp; b.film.score !== undefined ? b.film.score : -1;
+
+          const aGroup = a.film.score !== null &amp;&amp; a.film.score !== undefined ? a.film.score : -1;
+
+          if (bGroup !== aGroup) return bGroup - aGroup;
+
+          return a.film.title.localeCompare(b.film.title);
+
+        });
+
+
+
+        const avg = rated.length &gt; 0
+
+          ? rated.reduce(function (sum, x) { return sum + x.personal; }, 0) / rated.length
+
+          : null;
+
+
+
+        el.raterCountMeta.textContent = rated.length + &#39; rated · &#39; + unrated.length + &#39; unrated&#39;;
+
+        el.raterStats.innerHTML =
+
+          &#39;&lt;div class=&quot;stat-tile&quot;&gt;&lt;b&gt;&#39; + rated.length + &#39;&lt;/b&gt;&lt;span&gt;Rated&lt;/span&gt;&lt;/div&gt;&#39; +
+
+          &#39;&lt;div class=&quot;stat-tile&quot;&gt;&lt;b&gt;&#39; + fmt(avg) + &#39;&lt;/b&gt;&lt;span&gt;Avg Score&lt;/span&gt;&lt;/div&gt;&#39; +
+
+          &#39;&lt;div class=&quot;stat-tile&quot;&gt;&lt;b&gt;&#39; + unrated.length + &#39;&lt;/b&gt;&lt;span&gt;Unrated&lt;/span&gt;&lt;/div&gt;&#39;;
+
+
+
+        if (rated.length === 0) {
+
+          el.raterDeck.innerHTML = &#39;&lt;div class=&quot;state-box&quot;&gt;&#39; + esc(activeRater) + &#39; hasn\&#39;t rated any titles yet. Tap a title in Unrated below to add a score.&lt;/div&gt;&#39;;
+
+        } else {
+
+          el.raterDeck.innerHTML = rated.map(function (entry, idx) {
+
+            const f = entry.film;
+
+            const poster = f.posterUrl
+
+              ? &#39;&lt;img src=&quot;&#39; + esc(f.posterUrl) + &#39;&quot; alt=&quot;&#39; + esc(f.title) + &#39;&quot; loading=&quot;lazy&quot;&gt;&#39;
+
+              : &#39;&lt;div class=&quot;poster-fallback&quot;&gt;No art&lt;/div&gt;&#39;;
+
+            return &#39;&lt;button type=&quot;button&quot; class=&quot;rank-card&quot; data-key=&quot;&#39; + esc(f.key) + &#39;&quot;&gt;&#39; +
+
+              &#39;&lt;div class=&quot;rank-num&#39; + (idx &lt; 3 ? &#39; top3&#39; : &#39;&#39;) + &#39;&quot;&gt;&#39; + (idx + 1) + &#39;&lt;/div&gt;&#39; +
+
+              &#39;&lt;div class=&quot;thumb-wrap&quot;&gt;&#39; + poster + &#39;&lt;/div&gt;&#39; +
+
+              &#39;&lt;div class=&quot;card-body&quot;&gt;&#39; +
+
+                &#39;&lt;div class=&quot;card-title&quot;&gt;&#39; + esc(f.title) + &#39;&lt;/div&gt;&#39; +
+
+                &#39;&lt;div class=&quot;card-meta&quot;&gt;&#39; +
+
+                  &#39;&lt;span class=&quot;cat-tag &#39; + catClass(f.category) + &#39;&quot;&gt;&#39; + esc(f.category) + &#39;&lt;/span&gt;&#39; +
+
+                  &#39;&lt;span class=&quot;rt-inline&quot;&gt;Group &#39; + fmt(f.score) + &#39; (#&#39; + f.rank + &#39;)&lt;/span&gt;&#39; +
+
+                &#39;&lt;/div&gt;&#39; +
+
+              &#39;&lt;/div&gt;&#39; +
+
+              &#39;&lt;div class=&quot;score-col&quot;&gt;&#39; +
+
+                &#39;&lt;div class=&quot;score-main&quot;&gt;&#39; + fmt(entry.personal) + &#39;&lt;/div&gt;&#39; +
+
+                &#39;&lt;div class=&quot;score-label&quot;&gt;&#39; + esc(activeRater) + &#39;&lt;/div&gt;&#39; +
+
+              &#39;&lt;/div&gt;&#39; +
+
+            &#39;&lt;/button&gt;&#39;;
+
+          }).join(&#39;&#39;);
+
+        }
+
+
+
+        if (unrated.length &gt; 0) {
+
+          el.unratedContainer.innerHTML =
+
+            &#39;&lt;details class=&quot;unrated-fold&quot;&gt;&#39; +
+
+              &#39;&lt;summary&gt;&lt;span&gt;Unrated by &#39; + esc(activeRater) + &#39; (&#39; + unrated.length + &#39;)&lt;/span&gt;&lt;span&gt;Show ▾&lt;/span&gt;&lt;/summary&gt;&#39; +
+
+              &#39;&lt;div class=&quot;unrated-body&quot;&gt;&#39; +
+
+                unrated.map(function (f) {
+
+                  const poster = f.posterUrl
+
+                    ? &#39;&lt;img src=&quot;&#39; + esc(f.posterUrl) + &#39;&quot; alt=&quot;&#39; + esc(f.title) + &#39;&quot; loading=&quot;lazy&quot;&gt;&#39;
+
+                    : &#39;&lt;div class=&quot;poster-fallback&quot;&gt;No art&lt;/div&gt;&#39;;
+
+                  return &#39;&lt;button type=&quot;button&quot; class=&quot;rank-card&quot; data-key=&quot;&#39; + esc(f.key) + &#39;&quot;&gt;&#39; +
+
+                    &#39;&lt;div class=&quot;rank-num&quot;&gt;—&lt;/div&gt;&#39; +
+
+                    &#39;&lt;div class=&quot;thumb-wrap&quot;&gt;&#39; + poster + &#39;&lt;/div&gt;&#39; +
+
+                    &#39;&lt;div class=&quot;card-body&quot;&gt;&#39; +
+
+                      &#39;&lt;div class=&quot;card-title&quot;&gt;&#39; + esc(f.title) + &#39;&lt;/div&gt;&#39; +
+
+                      &#39;&lt;div class=&quot;card-meta&quot;&gt;&#39; +
+
+                        &#39;&lt;span class=&quot;cat-tag &#39; + catClass(f.category) + &#39;&quot;&gt;&#39; + esc(f.category) + &#39;&lt;/span&gt;&#39; +
+
+                        &#39;&lt;span class=&quot;rt-inline&quot;&gt;Group &#39; + fmt(f.score) + &#39;&lt;/span&gt;&#39; +
+
+                      &#39;&lt;/div&gt;&#39; +
+
+                    &#39;&lt;/div&gt;&#39; +
+
+                    &#39;&lt;div class=&quot;score-col&quot;&gt;&#39; +
+
+                      &#39;&lt;div class=&quot;score-main&quot; style=&quot;color:var(--text-muted);font-size:15px;&quot;&gt;Tap&lt;/div&gt;&#39; +
+
+                      &#39;&lt;div class=&quot;score-label&quot;&gt;Rate&lt;/div&gt;&#39; +
+
+                    &#39;&lt;/div&gt;&#39; +
+
+                  &#39;&lt;/button&gt;&#39;;
+
+                }).join(&#39;&#39;) +
+
+              &#39;&lt;/div&gt;&#39; +
+
+            &#39;&lt;/details&gt;&#39;;
+
+        } else {
+
+          el.unratedContainer.innerHTML = &#39;&#39;;
+
+        }
+
+      }
+
+
+
+      /* Detail &amp; Edit Modal */
 
       function syncAdminTargetVisibility(film) {
-        const isAdmin = state.data && state.data.adminRater && el.editorName.value === state.data.adminRater;
-        el.targetRaterWrap.style.display = isAdmin ? 'block' : 'none';
+
+        const isAdmin = state.data &amp;&amp; state.data.adminRater &amp;&amp; el.editorName.value === state.data.adminRater;
+
+        el.targetRaterWrap.style.display = isAdmin ? &#39;block&#39; : &#39;none&#39;;
+
         if (!isAdmin) {
+
           el.targetRater.value = el.editorName.value;
+
         }
+
         const activeTarget = el.targetRater.value || el.editorName.value;
-        if (film && film.scores) {
+
+        if (film &amp;&amp; film.scores) {
+
           const current = film.scores[activeTarget];
+
           el.editorScore.value = (current === null || current === undefined)
-            ? ''
-            : Number(current).toFixed(2).replace(/\.00$/, '');
+
+            ? &#39;&#39;
+
+            : Number(current).toFixed(2).replace(/\.00$/, &#39;&#39;);
+
         }
+
       }
+
+
 
       function openModal(film) {
+
         state.activeFilmKey = film.key;
+
         el.modalTitle.textContent = film.title;
+
         el.modalCat.textContent = film.category;
-        el.modalCat.className = 'cat-tag ' + catClass(film.category);
+
+        el.modalCat.className = &#39;cat-tag &#39; + catClass(film.category);
+
         el.modalScore.textContent = fmt(film.score);
+
         el.modalRtCritic.textContent = fmt(film.rtCritic);
+
         el.modalRtAudience.textContent = fmt(film.rtAudience);
 
-        el.modalHero.innerHTML = film.posterUrl
-          ? '<img src="' + esc(film.posterUrl) + '" alt="' + esc(film.title) + '">'
-          : '<div class="poster-fallback" style="padding:40px 12px;">No poster URL found in Films tab</div>';
 
-        const raters = (state.data && state.data.raters) || ['Trevor', 'Nicholas', 'Jake', 'Lane'];
+
+        el.modalHero.innerHTML = film.posterUrl
+
+          ? &#39;&lt;img src=&quot;&#39; + esc(film.posterUrl) + &#39;&quot; alt=&quot;&#39; + esc(film.title) + &#39;&quot;&gt;&#39;
+
+          : &#39;&lt;div class=&quot;poster-fallback&quot; style=&quot;padding:40px 12px;&quot;&gt;No poster URL found in Films tab&lt;/div&gt;&#39;;
+
+
+
+        const raters = getRatersList();
+
         el.modalRaters.innerHTML = raters.map(function (rater) {
+
           const val = film.scores ? film.scores[rater] : null;
-          const isYou = state.profile && state.profile.pin && state.profile.name === rater;
-          return '<div class="rater-row">' +
-            '<div class="rater-name">' + esc(rater) + (isYou ? '<span class="you-tag">You</span>' : '') + '</div>' +
-            '<div class="rater-score-ro' + (val === null ? ' blank' : '') + '">' + (val === null ? 'Unrated' : fmt(val)) + '</div>' +
-          '</div>';
-        }).join('');
+
+          const isYou = state.profile &amp;&amp; state.profile.pin &amp;&amp; state.profile.name === rater;
+
+          return &#39;&lt;div class=&quot;rater-row&quot;&gt;&#39; +
+
+            &#39;&lt;div class=&quot;rater-name&quot;&gt;&#39; + esc(rater) + (isYou ? &#39;&lt;span class=&quot;you-tag&quot;&gt;You&lt;/span&gt;&#39; : &#39;&#39;) + &#39;&lt;/div&gt;&#39; +
+
+            &#39;&lt;div class=&quot;rater-score-ro&#39; + (val === null || val === undefined ? &#39; blank&#39; : &#39;&#39;) + &#39;&quot;&gt;&#39; + (val === null || val === undefined ? &#39;Unrated&#39; : fmt(val)) + &#39;&lt;/div&gt;&#39; +
+
+          &#39;&lt;/div&gt;&#39;;
+
+        }).join(&#39;&#39;);
+
+
 
         el.editorName.value = state.profile.name || raters[0];
-        el.editorPin.value = state.profile.pin || '';
+
+        el.editorPin.value = state.profile.pin || &#39;&#39;;
+
         el.targetRater.value = el.editorName.value;
+
         syncAdminTargetVisibility(film);
 
-        el.modalBackdrop.classList.add('open');
-        document.body.style.overflow = 'hidden';
+
+
+        el.modalBackdrop.classList.add(&#39;open&#39;);
+
+        document.body.style.overflow = &#39;hidden&#39;;
+
       }
+
+
 
       function closeModal() {
-        el.modalBackdrop.classList.remove('open');
-        document.body.style.overflow = '';
+
+        el.modalBackdrop.classList.remove(&#39;open&#39;);
+
+        document.body.style.overflow = &#39;&#39;;
+
         state.activeFilmKey = null;
+
       }
+
+
 
       async function submitScore(isClear) {
+
         if (!state.data || !state.activeFilmKey) return;
+
         const film = state.data.rankings.find(function (f) { return f.key === state.activeFilmKey; });
+
         if (!film) return;
 
+
+
         const editorName = el.editorName.value;
-        const targetRater = (state.data.adminRater && editorName === state.data.adminRater)
+
+        const targetRater = (state.data.adminRater &amp;&amp; editorName === state.data.adminRater)
+
           ? el.targetRater.value
+
           : editorName;
+
         const pin = el.editorPin.value.trim();
-        const rawVal = isClear ? '' : el.editorScore.value.trim();
+
+        const rawVal = isClear ? &#39;&#39; : el.editorScore.value.trim();
+
+
 
         if (!pin) {
-          showToast('Enter your 4-digit PIN first.', true);
+
+          showToast(&#39;Enter your 4-digit PIN first.&#39;, true);
+
           el.editorPin.focus();
+
           return;
+
         }
-        if (!isClear && rawVal !== '') {
+
+        if (!isClear &amp;&amp; rawVal !== &#39;&#39;) {
+
           const n = Number(rawVal);
-          if (!isFinite(n) || n < 0 || n > 10) {
-            showToast('Score must be between 0 and 10.', true);
+
+          if (!isFinite(n) || n &lt; 0 || n &gt; 10) {
+
+            showToast(&#39;Score must be between 0 and 10.&#39;, true);
+
             return;
+
           }
+
         }
+
+
 
         el.saveScoreBtn.disabled = true;
+
         el.clearScoreBtn.disabled = true;
 
+
+
         try {
+
           const res = await fetch(API_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+
+            method: &#39;POST&#39;,
+
+            headers: { &#39;Content-Type&#39;: &#39;text/plain;charset=utf-8&#39; },
+
             body: JSON.stringify({
-              action: 'updateScore',
+
+              action: &#39;updateScore&#39;,
+
               filmTitle: film.title,
+
               rater: targetRater,
+
               editorName: editorName,
+
               pin: pin,
+
               newValue: rawVal
+
             })
+
           });
+
           const json = await res.json();
+
           if (!json || !json.ok) {
-            throw new Error((json && json.error) || 'Update failed');
+
+            throw new Error((json &amp;&amp; json.error) || &#39;Update failed&#39;);
+
           }
-          // Remember verified Name + PIN on this device
+
           saveProfile(editorName, pin);
-          showToast(json.message || 'Score updated!', false);
+
+          showToast(json.message || &#39;Score updated!&#39;, false);
+
           await loadRankings(true);
+
         } catch (err) {
-          const msg = err && err.message ? err.message : String(err);
+
+          const msg = err &amp;&amp; err.message ? err.message : String(err);
+
           showToast(msg, true);
+
         } finally {
+
           el.saveScoreBtn.disabled = false;
+
           el.clearScoreBtn.disabled = false;
+
         }
+
       }
+
+
 
       // Event wiring
-      el.searchInput.addEventListener('input', function (e) {
-        state.query = e.target.value;
-        renderDeck();
+
+      el.navButtons.forEach(function (btn) {
+
+        btn.addEventListener(&#39;click&#39;, function () {
+
+          switchView(btn.getAttribute(&#39;data-view&#39;));
+
+        });
+
       });
 
-      el.filterRow.addEventListener('click', function (e) {
-        const btn = e.target.closest('.pill');
-        if (!btn) return;
-        state.filter = btn.getAttribute('data-filter');
-        el.filterRow.querySelectorAll('.pill').forEach(function (p) {
-          p.classList.toggle('active', p === btn);
-        });
-        renderDeck();
+
+
+      el.searchInput.addEventListener(&#39;input&#39;, function (e) {
+
+        state.query = e.target.value;
+
+        renderFinalRanks();
+
       });
+
+
+
+      el.filterRow.addEventListener(&#39;click&#39;, function (e) {
+
+        const btn = e.target.closest(&#39;.pill&#39;);
+
+        if (!btn) return;
+
+        state.filter = btn.getAttribute(&#39;data-filter&#39;);
+
+        el.filterRow.querySelectorAll(&#39;.pill&#39;).forEach(function (p) {
+
+          p.classList.toggle(&#39;active&#39;, p === btn);
+
+        });
+
+        renderFinalRanks();
+
+      });
+
+
+
+      el.raterPills.addEventListener(&#39;click&#39;, function (e) {
+
+        const btn = e.target.closest(&#39;.rater-pill&#39;);
+
+        if (!btn) return;
+
+        state.selectedRater = btn.getAttribute(&#39;data-rater&#39;);
+
+        renderRatersView();
+
+      });
+
+
 
       function handleCardClick(e) {
-        const card = e.target.closest('[data-key]');
+
+        const card = e.target.closest(&#39;[data-key]&#39;);
+
         if (!card || !state.data) return;
-        const film = state.data.rankings.find(function (f) { return f.key === card.getAttribute('data-key'); });
+
+        const film = state.data.rankings.find(function (f) { return f.key === card.getAttribute(&#39;data-key&#39;); });
+
         if (film) openModal(film);
+
       }
-      el.top5Strip.addEventListener('click', handleCardClick);
-      el.ranksDeck.addEventListener('click', handleCardClick);
 
-      el.editorName.addEventListener('change', function () {
-        const film = state.data && state.data.rankings.find(function (f) { return f.key === state.activeFilmKey; });
+      el.ranksDeck.addEventListener(&#39;click&#39;, handleCardClick);
+
+      el.top5List.addEventListener(&#39;click&#39;, handleCardClick);
+
+      el.raterDeck.addEventListener(&#39;click&#39;, handleCardClick);
+
+      el.unratedContainer.addEventListener(&#39;click&#39;, handleCardClick);
+
+
+
+      el.editorName.addEventListener(&#39;change&#39;, function () {
+
+        const film = state.data &amp;&amp; state.data.rankings.find(function (f) { return f.key === state.activeFilmKey; });
+
         syncAdminTargetVisibility(film);
-      });
-      el.targetRater.addEventListener('change', function () {
-        const film = state.data && state.data.rankings.find(function (f) { return f.key === state.activeFilmKey; });
-        syncAdminTargetVisibility(film);
+
       });
 
-      el.saveScoreBtn.addEventListener('click', function () { submitScore(false); });
-      el.clearScoreBtn.addEventListener('click', function () { submitScore(true); });
-      el.forgetPinBtn.addEventListener('click', function () {
+      el.targetRater.addEventListener(&#39;change&#39;, function () {
+
+        const film = state.data &amp;&amp; state.data.rankings.find(function (f) { return f.key === state.activeFilmKey; });
+
+        syncAdminTargetVisibility(film);
+
+      });
+
+
+
+      el.saveScoreBtn.addEventListener(&#39;click&#39;, function () { submitScore(false); });
+
+      el.clearScoreBtn.addEventListener(&#39;click&#39;, function () { submitScore(true); });
+
+      el.forgetPinBtn.addEventListener(&#39;click&#39;, function () {
+
         clearProfile();
-        el.editorPin.value = '';
-        showToast('Saved PIN cleared from this device.', false);
+
+        el.editorPin.value = &#39;&#39;;
+
+        showToast(&#39;Saved PIN cleared from this device.&#39;, false);
+
       });
 
-      el.modalClose.addEventListener('click', closeModal);
-      el.modalBackdrop.addEventListener('click', function (e) {
+
+
+      el.modalClose.addEventListener(&#39;click&#39;, closeModal);
+
+      el.modalBackdrop.addEventListener(&#39;click&#39;, function (e) {
+
         if (e.target === el.modalBackdrop) closeModal();
+
       });
+
+
 
       // Auth modal
-      el.userBadge.addEventListener('click', function () {
+
+      el.userBadge.addEventListener(&#39;click&#39;, function () {
+
         populateRaterSelects();
-        el.authPin.value = state.profile.pin || '';
-        el.authBackdrop.classList.add('open');
+
+        el.authPin.value = state.profile.pin || &#39;&#39;;
+
+        el.authBackdrop.classList.add(&#39;open&#39;);
+
       });
-      el.authClose.addEventListener('click', function () { el.authBackdrop.classList.remove('open'); });
-      el.authBackdrop.addEventListener('click', function (e) {
-        if (e.target === el.authBackdrop) el.authBackdrop.classList.remove('open');
+
+      el.authClose.addEventListener(&#39;click&#39;, function () { el.authBackdrop.classList.remove(&#39;open&#39;); });
+
+      el.authBackdrop.addEventListener(&#39;click&#39;, function (e) {
+
+        if (e.target === el.authBackdrop) el.authBackdrop.classList.remove(&#39;open&#39;);
+
       });
-      el.authSaveBtn.addEventListener('click', function () {
+
+      el.authSaveBtn.addEventListener(&#39;click&#39;, function () {
+
         saveProfile(el.authName.value, el.authPin.value.trim());
-        el.authBackdrop.classList.remove('open');
-        showToast('Saved profile: ' + el.authName.value, false);
+
+        el.authBackdrop.classList.remove(&#39;open&#39;);
+
+        showToast(&#39;Saved profile: &#39; + el.authName.value, false);
+
+        renderAllViews();
+
       });
-      el.authClearBtn.addEventListener('click', function () {
+
+      el.authClearBtn.addEventListener(&#39;click&#39;, function () {
+
         clearProfile();
-        el.authPin.value = '';
-        el.authBackdrop.classList.remove('open');
-        showToast('Profile cleared from this device.', false);
+
+        el.authPin.value = &#39;&#39;;
+
+        el.authBackdrop.classList.remove(&#39;open&#39;);
+
+        showToast(&#39;Profile cleared from this device.&#39;, false);
+
+        renderAllViews();
+
       });
 
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') {
-          if (el.modalBackdrop.classList.contains('open')) closeModal();
-          if (el.authBackdrop.classList.contains('open')) el.authBackdrop.classList.remove('open');
+
+
+      document.addEventListener(&#39;keydown&#39;, function (e) {
+
+        if (e.key === &#39;Escape&#39;) {
+
+          if (el.modalBackdrop.classList.contains(&#39;open&#39;)) closeModal();
+
+          if (el.authBackdrop.classList.contains(&#39;open&#39;)) el.authBackdrop.classList.remove(&#39;open&#39;);
+
         }
+
       });
 
-      // Register service worker for PWA install & shell caching
-      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-        window.addEventListener('load', function () {
-          navigator.serviceWorker.register('./sw.js').catch(function () { /* non-fatal */ });
+
+
+      // Register service worker for PWA install &amp; shell caching
+
+      if (&#39;serviceWorker&#39; in navigator &amp;&amp; location.protocol.startsWith(&#39;http&#39;)) {
+
+        window.addEventListener(&#39;load&#39;, function () {
+
+          navigator.serviceWorker.register(&#39;./sw.js&#39;).catch(function () { /* non-fatal */ });
+
         });
+
       }
 
+
+
       renderUserBadge();
+
       populateRaterSelects();
+
       loadRankings(false);
+
     })();
-  </script>
-</body>
-</html>
+
+  &lt;/script&gt;
+
+&lt;/body&gt;
+
+&lt;/html&gt;
+
