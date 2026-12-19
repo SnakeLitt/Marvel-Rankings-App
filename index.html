@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070D0A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Marvel Ranks">
+  <title>Marvel Film Rankings</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Doomsday dark emerald palette */
+      --primary: #1B8A4B;
+      --accent: #2ECC71;
+      --forest: #0A2417;
+      --obsidian: #070D0A;
+      --card: #0E1B14;
+      --card-elevated: #12261C;
+      --border: rgba(46, 204, 113, 0.18);
+      --border-strong: rgba(46, 204, 113, 0.44);
+      --text: #ECF5F0;
+      --text-muted: #98B5A5;
+      --danger: #FF6B6B;
+      --warning: #F5C542;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(circle at top right, rgba(27, 138, 75, 0.24), transparent 44%),
+        radial-gradient(circle at top left, rgba(10, 36, 23, 0.78), transparent 52%),
+        var(--obsidian);
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100dvh;
+    }
+
+    .app {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px 16px calc(36px + var(--safe-bottom));
+    }
+
+    /* Setup Banner */
+    .setup-banner {
+      display: none;
+      margin-bottom: 14px;
+      background: rgba(245, 197, 66, 0.12);
+      border: 1px solid rgba(245, 197, 66, 0.45);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #FCE9A6;
+    }
+    .setup-banner.show { display: block; }
+    .setup-banner code {
+      background: rgba(0, 0, 0, 0.35);
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 12px;
+      color: #fff;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 4px 0 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+      flex-shrink: 0;
+      box-shadow: 0 6px 20px rgba(46, 204, 113, 0.2);
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .user-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--forest);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .user-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .user-dot.idle { background: var(--text-muted); }
+
+    /* Section Head */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 10px 0 10px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .section-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Top 5 Horizontal Showcase */
+    .top5-strip {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      padding: 2px 16px 10px;
+      margin: 0 -16px 14px;
+    }
+    .top5-strip::-webkit-scrollbar { display: none; }
+
+    .top5-card {
+      flex: 0 0 130px;
+      scroll-snap-align: start;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      text-align: left;
+      color: inherit;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .top5-card:active { transform: scale(0.97); }
+    .top5-card:hover { border-color: var(--border-strong); }
+
+    .top5-poster-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      background: #040906;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .top5-poster-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .top5-rank-pill {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      background: rgba(7, 13, 10, 0.88);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .top5-title {
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.25;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 30px;
+    }
+
+    .top5-score {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Controls */
+    .controls {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      padding: 8px 0 12px;
+      background: linear-gradient(180deg, rgba(7, 13, 10, 0.96) 76%, rgba(7, 13, 10, 0));
+      backdrop-filter: blur(8px);
+    }
+
+    .search-wrap { position: relative; margin-bottom: 10px; }
+
+    .search-input {
+      width: 100%;
+      background: var(--forest);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 11px 16px 11px 38px;
+      font-size: 15px;
+      color: var(--text);
+      outline: none;
+    }
+    .search-input::placeholder { color: var(--text-muted); }
+    .search-input:focus { border-color: var(--accent); }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .filter-row::-webkit-scrollbar { display: none; }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .pill.active {
+      background: var(--primary);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Final Ranks Deck */
+    .deck { display: flex; flex-direction: column; gap: 10px; }
+
+    .rank-card {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      display: grid;
+      grid-template-columns: 28px 54px minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      text-align: left;
+      color: inherit;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease, transform 0.12s ease;
+    }
+    .rank-card:hover { border-color: var(--border-strong); background: var(--card-elevated); }
+    .rank-card:active { transform: scale(0.99); }
+
+    .rank-num {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .rank-num.top3 { color: var(--accent); }
+
+    .thumb-wrap {
+      width: 54px;
+      height: 81px;
+      border-radius: 8px;
+      background: #040906;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .poster-fallback {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 4px;
+      line-height: 1.2;
+    }
+
+    .card-body { min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.25;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .cat-tag {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(46, 204, 113, 0.14);
+      color: var(--accent);
+    }
+    .cat-tag.tv { background: rgba(152, 181, 165, 0.16); color: #D2E1D8; }
+    .cat-tag.special { background: rgba(245, 197, 66, 0.18); color: var(--warning); }
+
+    .rt-inline {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .score-col { display: flex; flex-direction: column; align-items: flex-end; min-width: 50px; }
+    .score-main {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .score-label {
+      font-size: 10px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 2px;
+    }
+
+    /* Loading & Empty */
+    .state-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 18px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .spinner {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 3px solid rgba(46, 204, 113, 0.2);
+      border-top-color: var(--accent);
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 12px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(3, 8, 5, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    @media (min-width: 560px) {
+      .modal-backdrop { align-items: center; padding: 24px; }
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 480px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      margin: 6px 0 0;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--forest);
+      color: var(--text);
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .modal-hero {
+      width: 100%;
+      max-height: 300px;
+      background: #040906;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      padding: 6px;
+    }
+    .modal-hero img {
+      max-width: 100%;
+      max-height: 288px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 8px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .kpi {
+      background: var(--forest);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .kpi-val { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .kpi-val.accent { color: var(--accent); }
+    .kpi-label {
+      font-size: 10px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 2px;
+    }
+
+    .raters-box {
+      background: var(--obsidian);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+
+    .rater-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(46, 204, 113, 0.1);
+    }
+    .rater-row:last-child { border-bottom: 0; }
+
+    .rater-name { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+    .you-tag {
+      font-size: 10px;
+      font-weight: 700;
+      color: #04110A;
+      background: var(--accent);
+      padding: 1px 6px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .rater-score-ro { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .rater-score-ro.blank { color: var(--text-muted); font-weight: 500; }
+
+    /* PIN Editor Panel */
+    .editor-panel {
+      background: var(--forest);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .editor-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .link-btn {
+      background: none;
+      border: 0;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .input, select.input {
+      width: 100%;
+      background: var(--obsidian);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 9px 10px;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+    }
+    .input:focus { border-color: var(--accent); }
+
+    .score-action-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: 8px;
+      align-items: end;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-save { background: var(--primary); color: #fff; border: 1px solid var(--accent); }
+    .btn-clear { background: transparent; color: var(--text-muted); border: 1px solid var(--border); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(18px + var(--safe-bottom));
+      transform: translateX(-50%) translateY(20px);
+      background: var(--forest);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 200;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast.error { border-color: var(--danger); color: #FFD6D6; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="setup-banner" id="setupBanner">
+      <strong>Setup needed:</strong> Open <code>index.html</code> and replace <code>PASTE_YOUR_APPS_SCRIPT_EXEC_URL</code> with your deployed Apps Script <code>/exec</code> URL.
+    </div>
+
+    <header class="header">
+      <div class="brand">
+        <img class="brand-icon" src="icon-192.png" alt="MR">
+        <div>
+          <div class="brand-title">Marvel Film Rankings</div>
+          <div class="brand-sub" id="subtitle">Loading rankings...</div>
+        </div>
+      </div>
+      <button type="button" class="user-badge" id="userBadge" title="Tap to change saved rater/PIN">
+        <span class="user-dot idle" id="userDot"></span>
+        <span id="userLabel">Sign in</span>
+      </button>
+    </header>
+
+    <section id="top5Section" style="display:none;">
+      <div class="section-head">
+        <h2>Top 5</h2>
+        <span class="section-meta">Group Leaders</span>
+      </div>
+      <div class="top5-strip" id="top5Strip"></div>
+    </section>
+
+    <div class="controls">
+      <div class="search-wrap">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <input class="search-input" id="searchInput" type="search" placeholder="Search films, TV shows, specials..." autocomplete="off">
+      </div>
+      <div class="filter-row" id="filterRow">
+        <button type="button" class="pill active" data-filter="All">All</button>
+        <button type="button" class="pill" data-filter="Movie">Movies</button>
+        <button type="button" class="pill" data-filter="TV Show">TV Shows</button>
+        <button type="button" class="pill" data-filter="Special">Specials</button>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2>Final Ranks</h2>
+      <span class="section-meta" id="countMeta">0 titles</span>
+    </div>
+
+    <div class="deck" id="ranksDeck">
+      <div class="state-box">
+        <div class="spinner"></div>
+        Fetching live Marvel rankings...
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail & PIN Edit Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-top">
+        <div>
+          <span class="cat-tag" id="modalCat">Movie</span>
+          <h3 class="modal-title" id="modalTitle">Title</h3>
+        </div>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-hero" id="modalHero"></div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-val accent" id="modalScore">—</div>
+          <div class="kpi-label">Group Score</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val" id="modalRtCritic">—</div>
+          <div class="kpi-label">RT Critic</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val" id="modalRtAudience">—</div>
+          <div class="kpi-label">RT Audience</div>
+        </div>
+      </div>
+      <div class="raters-box" id="modalRaters"></div>
+
+      <div class="editor-panel">
+        <div class="editor-title">
+          <span>Update Score</span>
+          <button type="button" class="link-btn" id="forgetPinBtn">Forget saved PIN</button>
+        </div>
+        <div class="form-grid">
+          <div>
+            <label class="field-label" for="editorName">Signed in as</label>
+            <select class="input" id="editorName"></select>
+          </div>
+          <div>
+            <label class="field-label" for="editorPin">4-digit PIN</label>
+            <input class="input" id="editorPin" type="password" inputmode="numeric" maxlength="8" placeholder="••••">
+          </div>
+        </div>
+        <div id="targetRaterWrap" style="margin-bottom:8px; display:none;">
+          <label class="field-label" for="targetRater">Column to update (Admin)</label>
+          <select class="input" id="targetRater"></select>
+        </div>
+        <div class="score-action-row">
+          <div>
+            <label class="field-label" for="editorScore">Score (0–10)</label>
+            <input class="input" id="editorScore" type="number" step="0.01" min="0" max="10" inputmode="decimal" placeholder="e.g. 8.50">
+          </div>
+          <button type="button" class="btn btn-save" id="saveScoreBtn">Save</button>
+          <button type="button" class="btn btn-clear" id="clearScoreBtn">Clear</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sign-in Modal (Name + PIN remembered in localStorage) -->
+  <div class="modal-backdrop" id="authBackdrop" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal" style="max-width:360px;">
+      <div class="modal-top">
+        <h3 class="modal-title" id="authTitle" style="margin-top:0;">Your Rater Profile</h3>
+        <button type="button" class="modal-close" id="authClose" aria-label="Close">&times;</button>
+      </div>
+      <p style="font-size:13px; color:var(--text-muted); margin:0 0 12px; line-height:1.45;">
+        Saved only on this phone so you don't have to re-enter your PIN each time you rate a film.
+      </p>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div>
+          <label class="field-label" for="authName">Name</label>
+          <select class="input" id="authName"></select>
+        </div>
+        <div>
+          <label class="field-label" for="authPin">4-digit PIN</label>
+          <input class="input" id="authPin" type="password" inputmode="numeric" maxlength="8" placeholder="••••">
+        </div>
+        <div style="display:flex; gap:8px; margin-top:4px;">
+          <button type="button" class="btn btn-save" id="authSaveBtn" style="flex:1;">Save on Device</button>
+          <button type="button" class="btn btn-clear" id="authClearBtn">Clear</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURATION: Paste your deployed Google Apps Script Web App /exec URL
+    // =========================================================================
+    const API_URL = "PASTE_YOUR_APPS_SCRIPT_EXEC_URL";
+
+    const STORAGE_KEY = "marvel_ranks_profile_v1";
+
+    (function () {
+      const state = {
+        data: null,
+        filter: 'All',
+        query: '',
+        activeFilmKey: null,
+        profile: loadProfile(),
+        toastTimer: null
+      };
+
+      const el = {
+        setupBanner: document.getElementById('setupBanner'),
+        subtitle: document.getElementById('subtitle'),
+        userBadge: document.getElementById('userBadge'),
+        userDot: document.getElementById('userDot'),
+        userLabel: document.getElementById('userLabel'),
+        top5Section: document.getElementById('top5Section'),
+        top5Strip: document.getElementById('top5Strip'),
+        searchInput: document.getElementById('searchInput'),
+        filterRow: document.getElementById('filterRow'),
+        countMeta: document.getElementById('countMeta'),
+        ranksDeck: document.getElementById('ranksDeck'),
+        modalBackdrop: document.getElementById('modalBackdrop'),
+        modalClose: document.getElementById('modalClose'),
+        modalCat: document.getElementById('modalCat'),
+        modalTitle: document.getElementById('modalTitle'),
+        modalHero: document.getElementById('modalHero'),
+        modalScore: document.getElementById('modalScore'),
+        modalRtCritic: document.getElementById('modalRtCritic'),
+        modalRtAudience: document.getElementById('modalRtAudience'),
+        modalRaters: document.getElementById('modalRaters'),
+        editorName: document.getElementById('editorName'),
+        editorPin: document.getElementById('editorPin'),
+        targetRaterWrap: document.getElementById('targetRaterWrap'),
+        targetRater: document.getElementById('targetRater'),
+        editorScore: document.getElementById('editorScore'),
+        saveScoreBtn: document.getElementById('saveScoreBtn'),
+        clearScoreBtn: document.getElementById('clearScoreBtn'),
+        forgetPinBtn: document.getElementById('forgetPinBtn'),
+        authBackdrop: document.getElementById('authBackdrop'),
+        authClose: document.getElementById('authClose'),
+        authName: document.getElementById('authName'),
+        authPin: document.getElementById('authPin'),
+        authSaveBtn: document.getElementById('authSaveBtn'),
+        authClearBtn: document.getElementById('authClearBtn'),
+        toast: document.getElementById('toast')
+      };
+
+      function isConfigured() {
+        return API_URL && API_URL.startsWith('https://') && !API_URL.includes('PASTE_YOUR');
+      }
+
+      function loadProfile() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : { name: 'Trevor', pin: '' };
+        } catch (e) {
+          return { name: 'Trevor', pin: '' };
+        }
+      }
+
+      function saveProfile(name, pin) {
+        state.profile = { name: name || 'Trevor', pin: pin || '' };
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.profile));
+        } catch (e) { /* ignore storage errors */ }
+        renderUserBadge();
+      }
+
+      function clearProfile() {
+        state.profile = { name: 'Trevor', pin: '' };
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
+        renderUserBadge();
+      }
+
+      function fmt(val) {
+        if (val === null || val === undefined || val === '' || isNaN(Number(val))) return '—';
+        return Number(val).toFixed(2);
+      }
+
+      function catClass(cat) {
+        if (cat === 'TV Show') return 'tv';
+        if (cat === 'Special') return 'special';
+        return '';
+      }
+
+      function esc(str) {
+        return String(str || '').replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function showToast(msg, isError) {
+        clearTimeout(state.toastTimer);
+        el.toast.textContent = msg;
+        el.toast.className = 'toast show' + (isError ? ' error' : '');
+        state.toastTimer = setTimeout(function () {
+          el.toast.className = 'toast';
+        }, 3400);
+      }
+
+      function renderUserBadge() {
+        if (state.profile && state.profile.pin) {
+          el.userLabel.textContent = state.profile.name;
+          el.userDot.className = 'user-dot';
+        } else {
+          el.userLabel.textContent = 'Sign in';
+          el.userDot.className = 'user-dot idle';
+        }
+      }
+
+      function populateRaterSelects() {
+        const raters = (state.data && state.data.raters) || ['Trevor', 'Nicholas', 'Jake', 'Lane'];
+        const optionsHtml = raters.map(function (r) {
+          return '<option value="' + esc(r) + '">' + esc(r) + '</option>';
+        }).join('');
+        el.editorName.innerHTML = optionsHtml;
+        el.targetRater.innerHTML = optionsHtml;
+        el.authName.innerHTML = optionsHtml;
+
+        el.editorName.value = state.profile.name || raters[0];
+        el.authName.value = state.profile.name || raters[0];
+      }
+
+      async function loadRankings(preserveModal) {
+        if (!isConfigured()) {
+          el.setupBanner.classList.add('show');
+          el.subtitle.textContent = 'Waiting for API URL';
+          el.ranksDeck.innerHTML = '<div class="state-box">Paste your Apps Script <code>/exec</code> URL into <code>API_URL</code> at the top of <code>index.html</code> to load live rankings.</div>';
+          return;
+        }
+
+        try {
+          const res = await fetch(API_URL, { method: 'GET', cache: 'no-store' });
+          const json = await res.json();
+          if (!json || !json.ok) {
+            throw new Error((json && json.error) || 'Invalid response from API');
+          }
+          state.data = json;
+          el.setupBanner.classList.remove('show');
+          populateRaterSelects();
+          el.subtitle.textContent = json.rankings.length + ' ranked titles';
+          renderTop5();
+          renderDeck();
+          if (preserveModal && state.activeFilmKey) {
+            const updated = json.rankings.find(function (f) { return f.key === state.activeFilmKey; });
+            if (updated) openModal(updated);
+          }
+        } catch (err) {
+          const msg = err && err.message ? err.message : String(err);
+          el.subtitle.textContent = 'Offline / load error';
+          if (!state.data) {
+            el.ranksDeck.innerHTML = '<div class="state-box">Could not load live rankings:<br>' + esc(msg) + '</div>';
+          }
+          showToast('Load error: ' + msg, true);
+        }
+      }
+
+      function renderTop5() {
+        const d = state.data;
+        if (!d || !d.top5 || d.top5.length === 0) {
+          el.top5Section.style.display = 'none';
+          return;
+        }
+        el.top5Section.style.display = 'block';
+        el.top5Strip.innerHTML = d.top5.map(function (item) {
+          const poster = item.posterUrl
+            ? '<img src="' + esc(item.posterUrl) + '" alt="' + esc(item.title) + '" loading="lazy">'
+            : '<div class="poster-fallback">' + esc(item.title) + '</div>';
+          return '<button type="button" class="top5-card" data-key="' + esc(item.key) + '">' +
+            '<div class="top5-poster-wrap">' + poster + '<span class="top5-rank-pill">#' + item.rank + '</span></div>' +
+            '<div class="top5-title">' + esc(item.title) + '</div>' +
+            '<div class="top5-score">' + fmt(item.score) + '</div>' +
+            '</button>';
+        }).join('');
+      }
+
+      function getFiltered() {
+        if (!state.data) return [];
+        const q = state.query.trim().toLowerCase();
+        return state.data.rankings.filter(function (f) {
+          if (state.filter !== 'All' && f.category !== state.filter) return false;
+          if (q && f.title.toLowerCase().indexOf(q) === -1) return false;
+          return true;
+        });
+      }
+
+      function renderDeck() {
+        const list = getFiltered();
+        el.countMeta.textContent = list.length + (list.length === 1 ? ' title' : ' titles');
+        if (list.length === 0) {
+          el.ranksDeck.innerHTML = '<div class="state-box">No titles match your search or filter.</div>';
+          return;
+        }
+        el.ranksDeck.innerHTML = list.map(function (f) {
+          const poster = f.posterUrl
+            ? '<img src="' + esc(f.posterUrl) + '" alt="' + esc(f.title) + '" loading="lazy">'
+            : '<div class="poster-fallback">No art</div>';
+          return '<button type="button" class="rank-card" data-key="' + esc(f.key) + '">' +
+            '<div class="rank-num' + (f.rank <= 3 ? ' top3' : '') + '">' + f.rank + '</div>' +
+            '<div class="thumb-wrap">' + poster + '</div>' +
+            '<div class="card-body">' +
+              '<div class="card-title">' + esc(f.title) + '</div>' +
+              '<div class="card-meta">' +
+                '<span class="cat-tag ' + catClass(f.category) + '">' + esc(f.category) + '</span>' +
+                '<span class="rt-inline">RT ' + fmt(f.rtCritic) + ' · Aud ' + fmt(f.rtAudience) + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="score-col">' +
+              '<div class="score-main">' + fmt(f.score) + '</div>' +
+              '<div class="score-label">Score</div>' +
+            '</div>' +
+          '</button>';
+        }).join('');
+      }
+
+      function syncAdminTargetVisibility(film) {
+        const isAdmin = state.data && state.data.adminRater && el.editorName.value === state.data.adminRater;
+        el.targetRaterWrap.style.display = isAdmin ? 'block' : 'none';
+        if (!isAdmin) {
+          el.targetRater.value = el.editorName.value;
+        }
+        const activeTarget = el.targetRater.value || el.editorName.value;
+        if (film && film.scores) {
+          const current = film.scores[activeTarget];
+          el.editorScore.value = (current === null || current === undefined)
+            ? ''
+            : Number(current).toFixed(2).replace(/\.00$/, '');
+        }
+      }
+
+      function openModal(film) {
+        state.activeFilmKey = film.key;
+        el.modalTitle.textContent = film.title;
+        el.modalCat.textContent = film.category;
+        el.modalCat.className = 'cat-tag ' + catClass(film.category);
+        el.modalScore.textContent = fmt(film.score);
+        el.modalRtCritic.textContent = fmt(film.rtCritic);
+        el.modalRtAudience.textContent = fmt(film.rtAudience);
+
+        el.modalHero.innerHTML = film.posterUrl
+          ? '<img src="' + esc(film.posterUrl) + '" alt="' + esc(film.title) + '">'
+          : '<div class="poster-fallback" style="padding:40px 12px;">No poster URL found in Films tab</div>';
+
+        const raters = (state.data && state.data.raters) || ['Trevor', 'Nicholas', 'Jake', 'Lane'];
+        el.modalRaters.innerHTML = raters.map(function (rater) {
+          const val = film.scores ? film.scores[rater] : null;
+          const isYou = state.profile && state.profile.pin && state.profile.name === rater;
+          return '<div class="rater-row">' +
+            '<div class="rater-name">' + esc(rater) + (isYou ? '<span class="you-tag">You</span>' : '') + '</div>' +
+            '<div class="rater-score-ro' + (val === null ? ' blank' : '') + '">' + (val === null ? 'Unrated' : fmt(val)) + '</div>' +
+          '</div>';
+        }).join('');
+
+        el.editorName.value = state.profile.name || raters[0];
+        el.editorPin.value = state.profile.pin || '';
+        el.targetRater.value = el.editorName.value;
+        syncAdminTargetVisibility(film);
+
+        el.modalBackdrop.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        el.modalBackdrop.classList.remove('open');
+        document.body.style.overflow = '';
+        state.activeFilmKey = null;
+      }
+
+      async function submitScore(isClear) {
+        if (!state.data || !state.activeFilmKey) return;
+        const film = state.data.rankings.find(function (f) { return f.key === state.activeFilmKey; });
+        if (!film) return;
+
+        const editorName = el.editorName.value;
+        const targetRater = (state.data.adminRater && editorName === state.data.adminRater)
+          ? el.targetRater.value
+          : editorName;
+        const pin = el.editorPin.value.trim();
+        const rawVal = isClear ? '' : el.editorScore.value.trim();
+
+        if (!pin) {
+          showToast('Enter your 4-digit PIN first.', true);
+          el.editorPin.focus();
+          return;
+        }
+        if (!isClear && rawVal !== '') {
+          const n = Number(rawVal);
+          if (!isFinite(n) || n < 0 || n > 10) {
+            showToast('Score must be between 0 and 10.', true);
+            return;
+          }
+        }
+
+        el.saveScoreBtn.disabled = true;
+        el.clearScoreBtn.disabled = true;
+
+        try {
+          const res = await fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'updateScore',
+              filmTitle: film.title,
+              rater: targetRater,
+              editorName: editorName,
+              pin: pin,
+              newValue: rawVal
+            })
+          });
+          const json = await res.json();
+          if (!json || !json.ok) {
+            throw new Error((json && json.error) || 'Update failed');
+          }
+          // Remember verified Name + PIN on this device
+          saveProfile(editorName, pin);
+          showToast(json.message || 'Score updated!', false);
+          await loadRankings(true);
+        } catch (err) {
+          const msg = err && err.message ? err.message : String(err);
+          showToast(msg, true);
+        } finally {
+          el.saveScoreBtn.disabled = false;
+          el.clearScoreBtn.disabled = false;
+        }
+      }
+
+      // Event wiring
+      el.searchInput.addEventListener('input', function (e) {
+        state.query = e.target.value;
+        renderDeck();
+      });
+
+      el.filterRow.addEventListener('click', function (e) {
+        const btn = e.target.closest('.pill');
+        if (!btn) return;
+        state.filter = btn.getAttribute('data-filter');
+        el.filterRow.querySelectorAll('.pill').forEach(function (p) {
+          p.classList.toggle('active', p === btn);
+        });
+        renderDeck();
+      });
+
+      function handleCardClick(e) {
+        const card = e.target.closest('[data-key]');
+        if (!card || !state.data) return;
+        const film = state.data.rankings.find(function (f) { return f.key === card.getAttribute('data-key'); });
+        if (film) openModal(film);
+      }
+      el.top5Strip.addEventListener('click', handleCardClick);
+      el.ranksDeck.addEventListener('click', handleCardClick);
+
+      el.editorName.addEventListener('change', function () {
+        const film = state.data && state.data.rankings.find(function (f) { return f.key === state.activeFilmKey; });
+        syncAdminTargetVisibility(film);
+      });
+      el.targetRater.addEventListener('change', function () {
+        const film = state.data && state.data.rankings.find(function (f) { return f.key === state.activeFilmKey; });
+        syncAdminTargetVisibility(film);
+      });
+
+      el.saveScoreBtn.addEventListener('click', function () { submitScore(false); });
+      el.clearScoreBtn.addEventListener('click', function () { submitScore(true); });
+      el.forgetPinBtn.addEventListener('click', function () {
+        clearProfile();
+        el.editorPin.value = '';
+        showToast('Saved PIN cleared from this device.', false);
+      });
+
+      el.modalClose.addEventListener('click', closeModal);
+      el.modalBackdrop.addEventListener('click', function (e) {
+        if (e.target === el.modalBackdrop) closeModal();
+      });
+
+      // Auth modal
+      el.userBadge.addEventListener('click', function () {
+        populateRaterSelects();
+        el.authPin.value = state.profile.pin || '';
+        el.authBackdrop.classList.add('open');
+      });
+      el.authClose.addEventListener('click', function () { el.authBackdrop.classList.remove('open'); });
+      el.authBackdrop.addEventListener('click', function (e) {
+        if (e.target === el.authBackdrop) el.authBackdrop.classList.remove('open');
+      });
+      el.authSaveBtn.addEventListener('click', function () {
+        saveProfile(el.authName.value, el.authPin.value.trim());
+        el.authBackdrop.classList.remove('open');
+        showToast('Saved profile: ' + el.authName.value, false);
+      });
+      el.authClearBtn.addEventListener('click', function () {
+        clearProfile();
+        el.authPin.value = '';
+        el.authBackdrop.classList.remove('open');
+        showToast('Profile cleared from this device.', false);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          if (el.modalBackdrop.classList.contains('open')) closeModal();
+          if (el.authBackdrop.classList.contains('open')) el.authBackdrop.classList.remove('open');
+        }
+      });
+
+      // Register service worker for PWA install & shell caching
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js').catch(function () { /* non-fatal */ });
+        });
+      }
+
+      renderUserBadge();
+      populateRaterSelects();
+      loadRankings(false);
+    })();
+  </script>
+</body>
+</html>
