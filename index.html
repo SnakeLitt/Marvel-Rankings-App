@@ -1689,26 +1689,7 @@
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state.profile));
         } catch (e) { /* ignore storage errors */ }
-        el.themeBtn.addEventListener('click', function () {
-        renderThemeOptions(getSavedTheme());
-        el.themeBackdrop.classList.add('open');
-      });
-      el.themeClose.addEventListener('click', function () { el.themeBackdrop.classList.remove('open'); });
-      el.themeBackdrop.addEventListener('click', function (e) {
-        if (e.target === el.themeBackdrop) el.themeBackdrop.classList.remove('open');
-      });
-      el.themeList.addEventListener('click', function (e) {
-        const btn = e.target.closest('[data-theme-id]');
-        if (!btn) return;
-        const id = btn.getAttribute('data-theme-id');
-        applyTheme(id, true);
-        const picked = THEMES.find(function (t) { return t.id === id; });
-        el.themeBackdrop.classList.remove('open');
-        if (picked) showToast('Theme: ' + picked.name, false);
-      });
-
-      applyTheme(getSavedTheme(), false);
-      renderUserBadge();
+        renderUserBadge();
       }
 
       function clearProfile() {
@@ -2315,6 +2296,25 @@
         });
       }
 
+      el.themeBtn.addEventListener('click', function () {
+        renderThemeOptions(getSavedTheme());
+        el.themeBackdrop.classList.add('open');
+      });
+      el.themeClose.addEventListener('click', function () { el.themeBackdrop.classList.remove('open'); });
+      el.themeBackdrop.addEventListener('click', function (e) {
+        if (e.target === el.themeBackdrop) el.themeBackdrop.classList.remove('open');
+      });
+      el.themeList.addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-theme-id]');
+        if (!btn) return;
+        const id = btn.getAttribute('data-theme-id');
+        applyTheme(id, true);
+        const picked = THEMES.find(function (t) { return t.id === id; });
+        el.themeBackdrop.classList.remove('open');
+        if (picked) showToast('Theme: ' + picked.name, false);
+      });
+
+      applyTheme(getSavedTheme(), false);
       renderUserBadge();
       populateRaterSelects();
       loadRankings(false);
