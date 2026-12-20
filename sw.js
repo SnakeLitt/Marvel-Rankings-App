@@ -1,4 +1,4 @@
-const CACHE_NAME = 'marvel-ranks-shell-v6';
+const CACHE_NAME = 'marvel-ranks-shell-v9';
 const APP_SHELL = [
   './',
   './index.html',
