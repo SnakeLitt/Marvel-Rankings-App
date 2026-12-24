@@ -46,6 +46,7 @@
       --radius-lg: 18px;
       --radius-md: 14px;
       --radius-sm: 10px;
+      --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
       --nav-height: 64px;
     }
@@ -355,7 +356,7 @@
     .app {
       max-width: 760px;
       margin: 0 auto;
-      padding: 16px 16px calc(var(--nav-height) + 28px + var(--safe-bottom));
+      padding: 0 16px calc(var(--nav-height) + 28px + var(--safe-bottom));
     }
 
     @media (min-width: 700px) {
@@ -367,7 +368,7 @@
     /* Setup Banner */
     .setup-banner {
       display: none;
-      margin-bottom: 14px;
+      margin: calc(10px + var(--safe-top)) 0 12px;
       background: rgba(245, 197, 66, 0.12);
       border: 1px solid rgba(245, 197, 66, 0.45);
       border-radius: var(--radius-md);
@@ -385,13 +386,21 @@
       color: #fff;
     }
 
-    /* Header */
+    /* Header (sticky + iOS Dynamic Island / status bar safe area) */
     .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 4px 0 14px;
+      margin: 0 -16px 12px;
+      padding: calc(10px + var(--safe-top)) 16px 12px;
+      background: var(--controls-fade);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--divider);
     }
 
     .brand {
@@ -655,12 +664,7 @@
 
     /* Controls */
     .controls {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      padding: 6px 0 12px;
-      background: linear-gradient(180deg, var(--controls-fade) 76%, transparent);
-      backdrop-filter: blur(8px);
+      padding: 2px 0 12px;
     }
 
     .search-wrap { position: relative; margin-bottom: 10px; }
